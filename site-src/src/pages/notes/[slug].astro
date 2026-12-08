@@ -1,0 +1,13 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { posts } from '../../data/posts.js';
+export function getStaticPaths() { return posts.map(post=>({params:{slug:post.slug},props:{post}})); }
+const {post}=Astro.props;
+---
+<Layout title={post.title} description={post.subtitle} active="notes">
+<div class="wrap article-frame"><a class="back" href="/notes/">← 返回文章目录</a>
+<article class="reading"><header><p class="eyebrow">{post.type} / {post.time}</p><h1>{post.title}</h1><p class="lede">{post.subtitle}</p><div class="tags">{post.tags.map(t=><span>{t}</span>)}</div><time datetime={post.date}>{post.date}</time></header>
+<nav class="toc" aria-label="文章目录"><span>本文目录</span><ol>{post.sections.map(([h],i)=><li><a href={'#part-'+(i+1)}>{h}</a></li>)}<li><a href="#sources">来源</a></li></ol></nav>
+{post.sections.map(([h,body],i)=><section id={'part-'+(i+1)}><h2>{h}</h2><p>{body}</p></section>)}
+<section id="sources"><h2>来源</h2><ul>{post.refs.map(([label,url])=><li><a href={url}>{label} ↗</a></li>)}</ul></section></article></div>
+</Layout>

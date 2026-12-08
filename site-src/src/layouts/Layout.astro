@@ -1,0 +1,25 @@
+---
+const { title = '可解释性笔记', description = 'Karry Wang 的机制可解释性与推荐系统阅读笔记。', active = '' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title === '可解释性笔记' ? title : title + ' · 可解释性笔记'}</title>
+<meta name="description" content={description} /><link rel="canonical" href={canonical} />
+<link rel="alternate" type="application/rss+xml" title="可解释性笔记" href="/rss.xml" />
+<link rel="icon" href="/assets/notes.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/assets/notes.css" />
+<script is:inline>try { const t=localStorage.getItem('notes-theme'); if(t==='dark'||t==='light') document.documentElement.dataset.theme=t; } catch {}</script>
+<script src="/assets/notes.js" defer is:inline></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-head"><div class="wrap nav">
+  <a class="brand" href="/"><span class="mark" aria-hidden="true">K<span>.</span></span><span>可解释性笔记<small>KARRY WANG</small></span></a>
+  <nav aria-label="主导航"><a href="/notes/" aria-current={active === 'notes' ? 'page' : undefined}>文章</a><a href="/about/" aria-current={active === 'about' ? 'page' : undefined}>关于</a><button class="theme" type="button" aria-label="切换深浅主题" aria-pressed="false"><span aria-hidden="true">◐</span></button></nav>
+</div></header>
+<main id="main"><slot /></main>
+<footer class="site-foot wrap"><span>© 2026 Karry Wang · 可解释性笔记</span><div><a href="https://github.com/Blackmustang0452">GitHub ↗</a><a href="/rss.xml">RSS</a></div></footer>
+</body></html>
