@@ -3,31 +3,61 @@
   "tasks": [
     {
       "label": "博客：首次安装依赖",
-      "type": "process",
+      "type": "shell",
       "command": "npm",
-      "windows": { "command": "npm.cmd" },
-      "args": ["ci", "--no-audit", "--no-fund"],
-      "options": { "cwd": "${workspaceFolder}/site-src" },
+      "windows": {
+        "command": "npm.cmd"
+      },
+      "args": [
+        "ci",
+        "--no-audit",
+        "--no-fund"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/site-src"
+      },
       "problemMatcher": []
     },
     {
       "label": "博客：实时预览",
-      "type": "process",
+      "type": "shell",
       "command": "npm",
-      "windows": { "command": "npm.cmd" },
-      "args": ["run", "dev", "--", "--host", "127.0.0.1", "--port", "4321"],
-      "options": { "cwd": "${workspaceFolder}/site-src" },
+      "windows": {
+        "command": "npm.cmd"
+      },
+      "args": [
+        "run",
+        "dev",
+        "--",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "4321"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/site-src"
+      },
       "isBackground": true,
       "problemMatcher": []
     },
     {
       "label": "博客：准备发布",
-      "type": "process",
+      "type": "shell",
       "command": "npm",
-      "windows": { "command": "npm.cmd" },
-      "args": ["run", "prepare:publish"],
-      "options": { "cwd": "${workspaceFolder}/site-src" },
-      "group": { "kind": "build", "isDefault": true },
+      "windows": {
+        "command": "npm.cmd"
+      },
+      "args": [
+        "run",
+        "prepare:publish"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/site-src"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
       "problemMatcher": []
     }
   ]
