@@ -257,3 +257,21 @@ button { cursor: pointer; }
 .brand-logo { display: block; width: 44px; height: 62px; flex-shrink: 0; }
 .brand-logo svg { display: block; width: 100%; height: 100%; }
 .brand-logo g { fill: var(--brand-ink); }
+
+/* Markdown articles use the same reading rhythm as the original sections. */
+.article-body h2 { margin-top: 48px; scroll-margin-top: 32px; }
+.article-body h3 { margin-top: 30px; font-size: 1.25rem; }
+.article-body p + p { margin-top: 22px; }
+.article-body img { display: block; max-width: 100%; height: auto; margin-block: 24px; }
+.article-body pre { max-width: 100%; overflow-x: auto; padding: 18px; font: .88rem/1.7 ui-monospace, Consolas, monospace; border: 1px solid var(--line); border-radius: 4px; }
+.article-body :not(pre) > code { font-size: .85em; overflow-wrap: anywhere; }
+.article-body blockquote { margin: 24px 0; padding-left: 22px; border-left: 2px solid var(--accent); color: var(--muted); }
+.article-body table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; margin-block: 24px; font-size: .9em; }
+.article-body th, .article-body td { border: 1px solid var(--line); padding: 8px 14px; }
+.legacy-anchor { display: block; scroll-margin-top: 32px; }
+.draft-notice { color: var(--accent); padding: 10px 0; font: .85rem/1.5 var(--sans); }
+.essay-list { max-width: 760px; margin-block: 48px; }
+.essay-list article { padding-block: 26px; border-top: 1px solid var(--line); }
+.essay-list time, .essay-list p { color: var(--muted); }
+.essay-list h2 { font: 1.8rem/1.5 var(--serif); margin-block: 10px; }
+.essay-list h2 a { color: var(--fg); }

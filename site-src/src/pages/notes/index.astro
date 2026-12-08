@@ -1,7 +1,9 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import NoteCard from '../../components/NoteCard.astro';
-import { posts, tagLabels } from '../../data/posts.js';
+import { tagLabels } from '../../data/posts.js';
+import { getArticles } from '../../data/articles.js';
+const posts = await getArticles('interpretability');
 const tags = [...new Set(posts.flatMap(post => post.tags))];
 ---
 <Layout title="笔记" active="interpretability">

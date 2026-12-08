@@ -1,0 +1,37 @@
+---
+import { render } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import { formatDate } from '../data/articles.js';
+const { post } = Astro.props;
+const { Content, headings } = await render(post.entry);
+const section = post.category === 'safety' ? 'safety' : post.category;
+const back = {
+  interpretability: ['/notes/', '全部笔记'],
+  safety: ['/research/ai-safety/', 'AI 安全'],
+  essays: ['/essays/', '散文随笔'],
+}[post.category];
+---
+<Layout title={post.title} description={post.subtitle} section={section}>
+  <div class="wrap article-frame">
+    <a class="back" href={back[0]}>← {back[1]}</a>
+    <article class="essay">
+      <header class="essay-header">
+        {post.draft && <p class="draft-notice">本地草稿 · 不会生成到发布网站</p>}
+        <p class="eyebrow">{post.type}</p><h1>{post.title}</h1>
+        {post.subtitle && <p class="lede">{post.subtitle}</p>}
+        <div class="byline"><span>Karry Wang</span><time datetime={post.date}>{formatDate(post.date)}</time>{post.time && <span>{post.time}</span>}</div>
+      </header>
+      <div class="essay-grid">
+        <nav class="toc" aria-label="本文目录"><span>本文目录</span><ol>
+          {headings.filter(heading => heading.depth === 2).map(heading => <li><a href={'#' + heading.slug}>{heading.text}</a></li>)}
+          {post.refs.length > 0 && <li><a href="#sources">原始来源</a></li>}
+        </ol></nav>
+        <div class="reading">
+          {post.takeaway && <aside class="takeaway"><p class="eyebrow">{post.category === 'safety' ? '阅读提要' : '要点'}</p><p>{post.takeaway}</p></aside>}
+          <div class="article-body"><Content /></div>
+          {post.refs.length > 0 && <section id="sources"><h2>原始来源</h2><ol>{post.refs.map(ref => <li><a href={ref.url}>{ref.label}{post.category === 'interpretability' ? ' ↗' : ''}</a></li>)}</ol></section>}
+        </div>
+      </div>
+    </article>
+  </div>
+</Layout>

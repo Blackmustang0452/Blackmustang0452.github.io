@@ -1,0 +1,10 @@
+{
+  "markdown.copyFiles.destination": {
+    "/site-src/src/content/articles/**/*": "images/${documentBaseName}/"
+  },
+  "files.exclude": {
+    "**/node_modules": true,
+    "site-src/.astro": true,
+    "site-src/dist": true
+  }
+}

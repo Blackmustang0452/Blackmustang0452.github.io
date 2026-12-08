@@ -1,0 +1,9 @@
+---
+import Article from '../../../components/Article.astro';
+import { getArticles } from '../../../data/articles.js';
+export async function getStaticPaths() {
+  return (await getArticles('safety')).map(post => ({ params: { slug: post.slug }, props: { post } }));
+}
+const { post } = Astro.props;
+---
+<Article post={post} />

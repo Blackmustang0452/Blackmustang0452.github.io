@@ -1,0 +1,8 @@
+site-src/node_modules/
+site-src/.astro/
+site-src/dist/
+.agents/
+skills-lock.json
+drafts/
+.DS_Store
+Thumbs.db

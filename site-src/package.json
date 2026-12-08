@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "build": "astro build",
-    "dev": "astro dev"
+    "dev": "astro dev",
+    "prepare:publish": "node scripts/prepare-publish.mjs"
   },
   "dependencies": {
     "astro": "6.4.8"
