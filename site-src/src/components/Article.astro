@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import { formatDate } from '../data/articles.js';
+import 'katex/dist/katex.min.css';
 const { post } = Astro.props;
 const { Content, headings } = await render(post.entry);
 const section = post.category === 'safety' ? 'safety' : post.category;
@@ -35,3 +36,19 @@ const back = {
     </article>
   </div>
 </Layout>
+
+<style>
+  /* Wide equations scroll within the reading column, keeping both ends reachable. */
+  :global(.reading) { min-width: 0; }
+  :global(.article-body .katex-display) {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-block: .4em;
+    overscroll-behavior-x: contain;
+  }
+  :global(.article-body .katex-display > .katex) {
+    width: max-content;
+    min-width: 100%;
+  }
+</style>
