@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import neuralArtwork from '../assets/home-neural-arbor.png';
+---
+<figure class="neural-figure" data-motion="running">
+  <div class="neural-art">
+    <Image src={neuralArtwork} alt="灰绿色神经元伸展出纤细的树突，彼此以弯曲的轴突连接，像一簇悬浮的植物。" widths={[360, 640, 960]} sizes="(max-width: 760px) calc(100vw - 40px), 55vw" width={960} height={640} format="webp" quality={85} loading="eager" fetchpriority="high" decoding="async" />
+    <svg class="neural-signals" viewBox="0 0 1536 1024" aria-hidden="true" focusable="false">
+      <path class="neural-signal" pathLength="100" d="M 455 465 C 568 465 603 554 688 519 C 780 490 854 442 956 421 L 1041 393" />
+      <path class="neural-signal neural-signal-secondary" pathLength="100" d="M 435 595 C 515 676 578 717 664 735 L 746 764" />
+    </svg>
+  </div>
+  <button class="motion-toggle" type="button" aria-label="暂停神经元动效" aria-pressed="false" data-motion-toggle hidden>暂停动效</button>
+</figure>
+
+<script>
+  const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  for (const figure of document.querySelectorAll<HTMLElement>('.neural-figure')) {
+    const button = figure.querySelector<HTMLButtonElement>('[data-motion-toggle]');
+    if (!button) continue;
+    button.hidden = preference.matches;
+    preference.addEventListener('change', event => { button.hidden = event.matches; });
+    button.addEventListener('click', () => {
+      const paused = figure.dataset.motion !== 'paused';
+      figure.dataset.motion = paused ? 'paused' : 'running';
+      button.setAttribute('aria-pressed', String(paused));
+      button.setAttribute('aria-label', paused ? '播放神经元动效' : '暂停神经元动效');
+      button.textContent = paused ? '播放动效' : '暂停动效';
+    });
+  }
+</script>

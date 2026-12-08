@@ -1,5 +1,5 @@
 import { getArticles } from '../data/articles.js';
-import {personalName as siteName, personalDescription as siteDescription} from '../data/site.js';
+import {blogName as siteName, personalDescription as siteDescription} from '../data/site.js';
 export async function GET({site}) {
  const posts = (await getArticles()).filter(post => !post.draft);
  const u=site.origin; const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
