@@ -5,9 +5,13 @@ export function getStaticPaths() { return posts.map(post=>({params:{slug:post.sl
 const {post}=Astro.props;
 ---
 <Layout title={post.title} description={post.subtitle} active="notes">
-<div class="wrap article-frame"><a class="back" href="/notes/">← 返回文章目录</a>
-<article class="reading"><header><p class="eyebrow">{post.type} / {post.time}</p><h1>{post.title}</h1><p class="lede">{post.subtitle}</p><div class="tags">{post.tags.map(t=><span>{t}</span>)}</div><time datetime={post.date}>{post.date}</time></header>
-<nav class="toc" aria-label="文章目录"><span>本文目录</span><ol>{post.sections.map(([h],i)=><li><a href={'#part-'+(i+1)}>{h}</a></li>)}<li><a href="#sources">来源</a></li></ol></nav>
-{post.sections.map(([h,body],i)=><section id={'part-'+(i+1)}><h2>{h}</h2><p>{body}</p></section>)}
-<section id="sources"><h2>来源</h2><ul>{post.refs.map(([label,url])=><li><a href={url}>{label} ↗</a></li>)}</ul></section></article></div>
+<div class="wrap article-frame"><a class="back" href="/notes/">← All notes</a>
+<article class="essay">
+<header class="essay-header"><p class="eyebrow">Note {post.num} / {post.type}</p><h1>{post.title}</h1><p class="lede">{post.subtitle}</p><div class="byline"><span>Karry Wang</span><time datetime={post.date}>December 8, 2026</time><span>{post.time}</span></div></header>
+<div class="essay-grid">
+<nav class="toc" aria-label="On this page"><span>On this page</span><ol>{post.sections.map(([h],i)=><li><a href={'#part-'+(i+1)}>{h}</a></li>)}<li><a href="#sources">Sources</a></li></ol></nav>
+<div class="reading"><aside class="takeaway"><p class="eyebrow">The short version</p><p>{post.takeaway}</p></aside>
+{post.sections.map(([h,body],i)=><section id={'part-'+(i+1)}><p class="section-kicker">Section {String(i+1).padStart(2,'0')}</p><h2>{h}</h2><p>{body}</p></section>)}
+<section id="sources"><h2>Sources</h2><ol>{post.refs.map(([label,url])=><li><a href={url}>{label} ↗</a></li>)}</ol></section></div></div>
+</article></div>
 </Layout>

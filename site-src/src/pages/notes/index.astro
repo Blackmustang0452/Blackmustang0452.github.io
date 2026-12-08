@@ -3,8 +3,8 @@ import Layout from '../../layouts/Layout.astro';
 import { posts } from '../../data/posts.js';
 const tags = [...new Set(posts.flatMap(p => p.tags))];
 ---
-<Layout title="全部文章" active="notes">
-<div class="wrap block page"><p class="eyebrow">NOTEBOOK / INDEX</p><h1>文章目录</h1><p class="lede">概念、论文和实验方法。用关键词或标签找到你关心的问题。</p>
-<div class="filters" hidden><label for="q">搜索文章</label><input id="q" type="search" placeholder="例如：SAE、扩散推荐" /><div class="chips" aria-label="按标签筛选">{['全部',...tags].map((t,i)=><button type="button" data-tag={t} aria-pressed={i===0?'true':'false'}>{t}</button>)}</div><p id="count" role="status"></p></div>
-<div class="cards note-cards">{posts.map(p=><article class="card" data-note data-tags={p.tags.join('|')}><div class="meta">{p.type}<span>{p.time}</span></div><h2><a href={'/notes/'+p.slug+'/'}>{p.title}</a></h2><p>{p.subtitle}</p><div class="tags">{p.tags.map(t=><span>{t}</span>)}</div></article>)}</div></div>
+<Layout title="Notes" active="notes">
+<div class="wrap block page"><p class="eyebrow">Research notebook / Index</p><h1>Notes</h1><p class="lede">Concepts, papers, and experiments worth examining more closely.</p>
+<div class="filters" hidden><label for="q">Search notes</label><input id="q" type="search" placeholder="Try SAE or diffusion" /><div class="chips" aria-label="Filter by topic">{['All',...tags].map((t,i)=><button type="button" data-tag={t} aria-pressed={i===0?'true':'false'}>{t}</button>)}</div><p id="count" role="status"></p></div>
+<div class="note-list">{posts.map(p=><article class="note-row" data-note data-tags={p.tags.join('|')}><div class="row-meta"><span>{p.num} / {p.type}</span><span>{p.time}</span></div><div><h2><a href={'/notes/'+p.slug+'/'}>{p.title}</a></h2><p>{p.subtitle}</p><div class="tags">{p.tags.map(t=><span>{t}</span>)}</div></div></article>)}</div></div>
 </Layout>
