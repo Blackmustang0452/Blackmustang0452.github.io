@@ -27,7 +27,13 @@ if (sourceSha !== git(['rev-parse', 'origin/main']).stdout.trim()) {
       throw new Error('Refusing to commit a non-generated path: ' + path);
     }
   }
-  git(['add', '-A', '--', ...paths.map(path => ':(literal)' + path)]);
+  // A user may have already deleted a generated file without updating the old
+  // manifest. Skip paths absent from both the new build and Git's index; still
+  // stage tracked deletions and newly generated files.
+  const current = new Set([...files, '.site-build-files.json']);
+  const tracked = new Set(git(['ls-files', '-z']).stdout.split('\0'));
+  const stagePaths = paths.filter(path => current.has(path) || tracked.has(path));
+  git(['add', '-A', '--', ...stagePaths.map(path => ':(literal)' + path)]);
   const changed = git(['diff', '--cached', '--quiet'], true);
   if (changed.status !== 0 && changed.status !== 1) throw new Error(changed.stderr);
   if (changed.status === 1) {
