@@ -298,3 +298,5 @@ button { cursor: pointer; }
 .essay-list time, .essay-list p { color: var(--muted); }
 .essay-list h2 { font: 1.8rem/1.5 var(--serif); margin-block: 10px; }
 .essay-list h2 a { color: var(--fg); }
+
+/* Temporary automatic-publishing verification marker. */
