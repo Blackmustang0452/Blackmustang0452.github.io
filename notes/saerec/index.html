@@ -79,7 +79,7 @@
 <h3 id="21-与-recsae-的区别">2.1 与 RecSAE 的区别</h3>
 <p>相关论文：Understanding Internal Representations of Recommendation Models with Sparse Autoencoders</p>
 <p>这项工作最初以 arXiv 形式发表于 2024 年，后发表于 ACM Transactions on Information Systems，2026 年。</p>
-<p><img alt="" loading="lazy" decoding="async" width="1142" height="427" src="/_astro/1.Ci7VWBwE_Z1qQh0E.webp" srcset=""></p>
+<p><img alt="" loading="lazy" decoding="async" width="1356" height="953" src="/_astro/1.CQ_Z0G4C_20EXkc.webp" srcset=""></p>
 <p>RecSAE 的逻辑是：</p>
 <p>​<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>推荐模型</mtext><mo>→</mo><mtext>隐藏表示</mtext><mo>→</mo><mtext>SAE</mtext><mo>→</mo><mtext>可解释特征</mtext></mrow><annotation encoding="application/x-tex">\text{推荐模型} \rightarrow \text{隐藏表示} \rightarrow \text{SAE} \rightarrow \text{可解释特征}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord cjk_fallback">推荐模型</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord cjk_fallback">隐藏表示</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">SAE</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord cjk_fallback">可解释特征</span></span></span></span></span>​</p>
 <p>SAERec 的逻辑是：</p>
@@ -100,7 +100,7 @@
 <h3 id="把用户评论看作意图知识库">把用户评论看作意图知识库</h3>
 <p>传统推荐模型通常从交互中学习兴趣。</p>
 <p>SAERec 认为，用户评论包含了比交互行为更丰富的语义信息，因此先从评论中构建全局意图字典。</p>
-<p><img alt="" loading="lazy" decoding="async" width="1247" height="264" src="/_astro/2.Nzo0EsGV_1rXqlR.webp" srcset=""></p>
+<p><img alt="" loading="lazy" decoding="async" width="1354" height="488" src="/_astro/2.BKOGTW0c_1hgCQQ.webp" srcset=""></p>
 <h3 id="把意图分成个人和公共两个层次">把意图分成个人和公共两个层次</h3>
 <p>这是论文比较有价值的设计。</p>
 <p>个人意图解决个性化问题。</p>
@@ -121,7 +121,7 @@
 <p>这就是 Adaptive Representation Fusion 的核心直觉。</p>
 <h2 id="具体方法结合真实例子理解完整-pipeline"><strong>具体方法：结合真实例子理解完整 Pipeline</strong></h2>
 <p>沿用论文 Figure 6 中的用户案例。</p>
-<p><img alt="" loading="lazy" decoding="async" width="701" height="700" src="/_astro/3.Bci3mlQM_poRG6.webp" srcset=""></p>
+<p><img alt="" loading="lazy" decoding="async" width="1373" height="525" src="/_astro/3.CAscim7c_ZB6878.webp" srcset=""></p>
 <p>论文中的用户 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mn>580</mn></msub></mrow><annotation encoding="application/x-tex">u_{580}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">580</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 有如下历史商品：</p>
 <ol>
 <li>Almay Eye Makeup Remover Pads</li>
@@ -164,14 +164,14 @@
 <h3 id="52-第二步利用-top-k-sae-分解语义特征"><strong>5.2 第二步：利用 Top-K SAE 分解语义特征</strong></h3>
 <p>这是论文的核心技术。</p>
 <p>SAE 由 Encoder 和 Decoder 两部分组成。</p>
-<p><img alt="" loading="lazy" decoding="async" width="1013" height="1030" src="/_astro/4.DZr27bl5_Z24TolJ.webp" srcset=""></p>
+<p><img alt="" loading="lazy" decoding="async" width="1372" height="407" src="/_astro/4.C_vZs_w__Z8s8sh.webp" srcset=""></p>
 <p>论文采用 Top-K SAE，并使用共享权重：</p>
 <p>​<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mrow><mi>d</mi><mi>e</mi><mi>c</mi></mrow></msub><mo>=</mo><msubsup><mi>W</mi><mrow><mi>e</mi><mi>n</mi><mi>c</mi></mrow><mi mathvariant="normal">⊤</mi></msubsup></mrow><annotation encoding="application/x-tex">W_{dec}=W_{enc}^{\top}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">d</span><span class="mord mathnormal mtight">ec</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.0961em;vertical-align:-0.247em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-2.453em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">n</span><span class="mord mathnormal mtight">c</span></span></span></span><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">⊤</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.247em;"><span></span></span></span></span></span></span></span></span></span>​</p>
 <p>训练目标：</p>
 <p>​<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="script">L</mi><mrow><mi>S</mi><mi>A</mi><mi>E</mi></mrow></msub><mo>=</mo><msubsup><mrow><mo fence="true">∥</mo><msub><mover accent="true"><mi>e</mi><mo>^</mo></mover><mi>i</mi></msub><mo>−</mo><msub><mi>e</mi><mi>i</mi></msub><mo fence="true">∥</mo></mrow><mn>2</mn><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">\mathcal{L}_{SAE} = \left\| \hat e_i-e_i \right\|_2^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathcal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0576em;">S</span><span class="mord mathnormal mtight">A</span><span class="mord mathnormal mtight" style="margin-right:0.0576em;">E</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.2537em;vertical-align:-0.2997em;"></span><span class="minner"><span class="minner"><span class="mopen delimcenter" style="top:0em;">∥</span><span class="mord"><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">e</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">^</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;">∥</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.954em;"><span style="top:-2.4003em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span><span style="top:-3.2029em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2997em;"><span></span></span></span></span></span></span></span></span></span>​</p>
 <p>注意，这里论文使用的是 Top-K 稀疏约束，并没有另外写一个 L1 稀疏惩罚项。</p>
 <p>实验设置中：</p>
-<p><img alt="" loading="lazy" decoding="async" width="1081" height="257" src="/_astro/5.CR6wLORt_2bvGuT.webp" srcset=""></p>
+<p><img alt="" loading="lazy" decoding="async" width="1204" height="957" src="/_astro/5.CpL7osHY_O65Ae.webp" srcset=""></p>
 <p>作者希望通过过完备字典和 Top-K 稀疏约束，让不同特征有机会学习不同的语义因素。</p>
 <h3 id="53-第三步如何知道每个-sae-特征代表什么">5.3 第三步：如何知道每个 SAE 特征代表什么？</h3>
 <p>这是论文非常值得关注的一个细节。</p>
@@ -194,7 +194,7 @@
 <p>​<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi mathvariant="normal">∣</mi><msub><mi>I</mi><mi>m</mi></msub><mi mathvariant="normal">∣</mi><mo>=</mo><mi>Z</mi></mrow></msub><msub><mo>∑</mo><mrow><mi>w</mi><mo>∈</mo><msub><mi>I</mi><mi>m</mi></msub></mrow></msub><mi>p</mi><mo stretchy="false">(</mo><mi>w</mi><mi mathvariant="normal">∣</mi><msub><mi>c</mi><mi>m</mi></msub><mo stretchy="false">)</mo><mi>log</mi><mo>⁡</mo><mi>p</mi><mo stretchy="false">(</mo><msub><mi>c</mi><mi>m</mi></msub><mi mathvariant="normal">∣</mi><mi>w</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\max_{|I_m|=Z} \sum_{w\in I_m} p(w|c_m)\log p(c_m|w)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.1498em;vertical-align:-0.3998em;"></span><span class="mop"><span class="mop">max</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3448em;"><span style="top:-2.5198em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">∣</span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0785em;">I</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1645em;"><span style="top:-2.357em;margin-left:-0.0785em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight">m</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span><span class="mord mtight">∣</span><span class="mrel mtight">=</span><span class="mord mathnormal mtight" style="margin-right:0.0715em;">Z</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3552em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1786em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0269em;">w</span><span class="mrel mtight">∈</span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0785em;">I</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1645em;"><span style="top:-2.357em;margin-left:-0.0785em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight">m</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3998em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">p</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="mord">∣</span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">m</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">p</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">m</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="mclose">)</span></span></span></span>​</p>
 <p>论文将其作为互信息相关的词语选择目标。</p>
 <p>例如，某个特征最终得到：</p>
-<p><img alt="" loading="lazy" decoding="async" width="1092" height="257" src="/_astro/6.D0uibxa__Z1t64PU.webp" srcset=""></p>
+<p><img alt="" loading="lazy" decoding="async" width="1216" height="304" src="/_astro/6.DMuLz9el_Z2kYB2E.webp" srcset=""></p>
 <p>这里的例子仅用于解释机制。</p>
 <p>最后，作者使用 Mistral-7B 进行两轮处理：</p>
 <ol>
@@ -202,7 +202,7 @@
 <li>判断该语义是否属于有意义的推荐意图。</li>
 </ol>
 <p>LLM 使用四种标签：</p>
-<p><img alt="" loading="lazy" decoding="async" width="575" height="243" src="/_astro/7.CfxO7Dtq_Z1Tf6q3.webp" srcset=""></p>
+<p><img alt="" loading="lazy" decoding="async" width="1274" height="243" src="/_astro/7.DBHNXCuv_6PQHE.webp" srcset=""></p>
 <p>作者只保留 Yes，得到最终意图集合：</p>
 <p>​<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi mathvariant="script">C</mi><mo>∗</mo></msup></mrow><annotation encoding="application/x-tex">\mathcal C^*</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6887em;"></span><span class="mord"><span class="mord mathcal" style="margin-right:0.0583em;">C</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6887em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∗</span></span></span></span></span></span></span></span></span></span></span>​</p>
 <p>这一步非常重要，因为并不是所有 SAE 特征都能够成为推荐意图。</p>
@@ -325,7 +325,7 @@ M834 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlist
 <p>使用 SAE 从评论中构建意图先验，是否能够改善序列推荐？</p>
 <p>实验设计：</p>
 <p>作者选择四个数据集：</p>
-<p><img alt="" loading="lazy" decoding="async" width="1552" height="395" src="/_astro/8.DK02eiyN_Z1Fv3f0.webp" srcset=""></p>
+<p><img alt="" loading="lazy" decoding="async" width="1293" height="239" src="/_astro/8.CvBVBmu__ZLpbPf.webp" srcset=""></p>
 <ul>
 <li>传统序列推荐：GRU4Rec、Caser、SASRec、BERT4Rec。</li>
 <li>对比学习推荐：CL4SRec、CoSeRec、DuoRec。</li>
@@ -334,7 +334,7 @@ M834 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlist
 </ul>
 <p>使用全物品排序，不采用负采样，评价指标为 HR@10、HR@20、NDCG@10、NDCG@20。</p>
 <p>实验答案：</p>
-<p><img alt="" loading="lazy" decoding="async" width="1536" height="423" src="/_astro/9.BVfUHuTm_IAdsm.webp" srcset=""></p>
+<p><img alt="" loading="lazy" decoding="async" width="1258" height="245" src="/_astro/9.CDVsq0pN_qYPGS.webp" srcset=""></p>
 <p>这些提升幅度是相对于各数据集上最强竞争模型计算的。</p>
 <p>说明 SAERec 的整体架构具有较强的推荐性能。</p>
 <p>但这里不能直接得出 SAE 是性能提升的唯一原因，因为 SAERec 同时引入了评论信息、意图检索和多分支注意力。SAERec_Constructing Fine-grained Interpretable Intents Priors.pdf</p>
@@ -344,7 +344,7 @@ M834 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlist
 <p>实验设计：</p>
 <p>使用 KMeans 替换 SAE 意图构建模块，其余推荐流程保持不变。</p>
 <p>实验答案：</p>
-<p><img alt="" loading="lazy" decoding="async" width="1510" height="365" src="/_astro/10.Ch6udOQF_Z5p4DR.webp" srcset=""></p>
+<p><img alt="" loading="lazy" decoding="async" width="1258" height="301" src="/_astro/10.CEVhJ90t_Z1QijRI.webp" srcset=""></p>
 <p>SAERec 在两个数据集上均取得更好的结果。</p>
 <p>作者给出的解释是：</p>
 <p>KMeans 通常将一条评论分配给一个聚类中心，而 SAE 可以让一条评论同时激活多个语义特征。</p>
@@ -356,7 +356,7 @@ M834 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlist
 <p>推荐性能提升究竟来自哪些模块？</p>
 <p>实验设计：</p>
 <p>作者进行了消融实验：</p>
-<p><img alt="" loading="lazy" decoding="async" width="1501" height="428" src="/_astro/11.ESdH4ajF_Z4kax1.webp" srcset=""></p>
+<p><img alt="" loading="lazy" decoding="async" width="1251" height="232" src="/_astro/11.lolyU2cV_1dyJhf.webp" srcset=""></p>
 <p>实验答案：</p>
 <p>删除任何一个模块，推荐性能都会下降。</p>
 <p>其中，noIde 的下降比较稳定，说明语义筛选能够减少无关特征带来的干扰。</p>
@@ -371,7 +371,7 @@ M834 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlist
 <p>实验答案：</p>
 <p>评论删除比例对 HR@20 的影响</p>
 <p>论文 Table 5 数据；随机删除评论，不是删除交互记录。</p>
-<p><img alt="" loading="lazy" decoding="async" width="1590" height="679" src="/_astro/12.CiUTXT2V_Z2slVqB.webp" srcset=""></p>
+<p><img alt="" loading="lazy" decoding="async" width="1902" height="1221" src="/_astro/12.DDKx6f3J_Z5UTfd.webp" srcset=""></p>
 <p>评论减少 30% 后，HR@20 并没有明显下降。</p>
 <p>但我希望你特别注意：</p>
 <p>这个实验验证的是评论文本缺失情况下的稳定性，并没有直接验证用户交互序列稀疏时的鲁棒性。</p>
@@ -383,7 +383,7 @@ M834 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlist
 <p>实验设计：</p>
 <p>作者在 Beauty 数据集上，对目标类别对应的意图进行权重增强，比较干预前后的推荐分布。</p>
 <p>实验答案：</p>
-<p><img alt="" loading="lazy" decoding="async" width="1513" height="220" src="/_astro/13.B4JX0vl8_WGk7G.webp" srcset=""></p>
+<p><img alt="" loading="lazy" decoding="async" width="1951" height="582" src="/_astro/13.CJpeuWLD_2i6u6P.webp" srcset=""></p>
 <p>这说明改变意图权重确实能够改变推荐结果中的类别分布。</p>
 <p>不过，这里还存在一个重要问题：</p>
 <p>作者证明了推荐结果可以被改变，但没有充分证明改变之后的推荐仍然保持同等的相关性，也没有证明用户满意度一定提高。</p>
