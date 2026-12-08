@@ -1,36 +1,39 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
-import { posts } from '../data/posts.js';
+import etchingArtwork from '../assets/home-art-etching.png';
+import sculptureArtwork from '../assets/home-art-sculpture.png';
+const directions = [
+  { title: '机制可解释性', href: '/research/interpretability/', artwork: etchingArtwork, offset: '0%' },
+  { title: 'AI 安全', href: '/research/ai-safety/', artwork: sculptureArtwork, offset: '-100%' },
+  { title: '散文随笔', href: '/essays/', artwork: etchingArtwork, offset: '-200%' }
+];
 ---
 <Layout title="Karry Wang" section="personal" active="">
   <div class="wrap personal-home">
     <section class="personal-intro" aria-labelledby="personal-title">
-      <div class="personal-name"><h1 id="personal-title">Karry Wang</h1><p>BlackMustang</p></div>
+      <div class="personal-name">
+        <h1 id="personal-title">Karry Wang</h1>
+        <p>BlackMustang</p>
+        <blockquote class="personal-quote">
+          <p>须知少日拏云志，<br />曾许人间第一流。</p>
+          <footer>吴庆坻 <cite><a href="https://www.gushiwen.cn/mingju/juv_9b342797e279.aspx">《题三十小像》</a></cite></footer>
+        </blockquote>
+      </div>
       <div class="personal-copy">
-        <p class="personal-lede">我对模型机制可解释性和 AI 安全感兴趣，想拆开神经网络运转的黑盒，弄清模型内部究竟发生了什么。</p>
-        <p>我愿意从原始神经元的激活入手，也愿意尝试间接分析与干预。安全研究则让我想继续走近软硬件底层，理解复杂系统的防护逻辑。</p>
-        <p>研究之外，我也希望用寥寥几笔，写下美好事物、人性善恶与世间百态。</p>
+        <p class="personal-lede">穷理于微，寄情于物。</p>
         <a class="text-link" href="/about/">更多关于我</a>
       </div>
     </section>
     <section class="directions" aria-labelledby="directions-title">
       <h2 id="directions-title">研究与写作</h2>
       <div class="direction-grid">
-        <a class="direction" href="/research/interpretability/">
-          <h3>机制可解释性</h3>
-          <p>观察神经元，分析稀疏特征，再用干预检验一个解释。</p>
-          <span>{posts.length} 篇笔记</span>
-        </a>
-        <a class="direction direction-safety" href="/research/ai-safety/">
-          <h3>AI 安全</h3>
-          <p>关注模型带来的攻防能力，追问算法、代码与系统的安全边界。</p>
-          <span>1 篇公开资料综述</span>
-        </a>
-        <a class="direction direction-essays" href="/essays/">
-          <h3>散文随笔</h3>
-          <p>留一点空间给研究之外的人、事物与日常。</p>
-          <span>敬请期待</span>
-        </a>
+        {directions.map((direction, index) => <a class="direction" href={direction.href} aria-labelledby={'direction-title-' + index}>
+          <h3 id={'direction-title-' + index}>{direction.title}</h3>
+          <div class="note-cover direction-art" style={'--cover-offset: ' + direction.offset}>
+            <Image src={direction.artwork} alt="" format="webp" quality={85} loading="lazy" decoding="async" />
+          </div>
+        </a>)}
       </div>
     </section>
   </div>
