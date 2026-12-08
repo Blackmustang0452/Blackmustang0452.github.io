@@ -15,6 +15,9 @@ export function articleLoader() {
     load(context) {
       return loader.load({
         ...context,
+        // Refresh cached metadata when the automatic defaults change, even if
+        // an author's Markdown file itself has not been edited.
+        generateDigest: contents => context.generateDigest({ contents, defaultsVersion: 2 }),
         async parseData(options) {
           const data = await articleDefaults(options.data, options.filePath, fileURLToPath(base));
           return context.parseData({ ...options, data });
