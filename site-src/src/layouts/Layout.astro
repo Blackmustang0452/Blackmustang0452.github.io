@@ -1,4 +1,5 @@
 ---
+import brandLogo from '../assets/ims-logo.svg?raw';
 import { siteName, siteDescription, personalName, personalDescription } from '../data/site.js';
 const { title, section = 'interpretability', active = section, description = section === 'interpretability' ? siteDescription : personalDescription } = Astro.props;
 const titleSuffix = section === 'interpretability' ? siteName : personalName;
@@ -11,8 +12,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 <title>{section === 'personal' && !active ? personalName : title ? title + ' · ' + titleSuffix : titleSuffix}</title>
 <meta name="description" content={description} /><link rel="canonical" href={canonical} />
 <link rel="alternate" type="application/rss+xml" title={siteName} href="/rss.xml" />
-<link rel="icon" href="/assets/notes.svg" type="image/svg+xml" />
-<link rel="stylesheet" href="/assets/notes.css?v=selected-home-art" />
+<link rel="icon" href="/favicon.ico?v=ims-a-1" sizes="16x16 32x32 48x48" />
+<link rel="icon" href="/assets/ims-favicon-32.png" type="image/png" sizes="32x32" />
+<link rel="icon" href="/assets/ims-favicon.svg" type="image/svg+xml" sizes="any" />
+<link rel="apple-touch-icon" href="/assets/ims-apple-touch-icon.png" />
+<link rel="stylesheet" href="/assets/notes.css?v=ims-logo" />
 <script is:inline>try { const t=localStorage.getItem('notes-theme'); if(t==='dark'||t==='light') document.documentElement.dataset.theme=t; } catch {}</script>
 <script src="/assets/notes.js" defer is:inline></script>
 </head>
@@ -20,7 +24,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 <a class="skip" href="#main">跳到正文</a>
 <div class="progress" aria-hidden="true"></div>
 <header class="site-head"><div class="wrap nav">
-  <a class="brand" href="/"><span class="mark" aria-hidden="true">B<span>.</span></span><span>{personalName}</span></a>
+  <a class="brand" href="/"><span class="brand-logo" aria-hidden="true" set:html={brandLogo} /><span>{personalName}</span></a>
   <nav aria-label="主导航">
     <a href="/research/interpretability/" aria-current={active === 'interpretability' ? 'location' : undefined}>可解释性</a>
     <a href="/research/ai-safety/" aria-current={active === 'safety' ? 'location' : undefined}>AI 安全</a>

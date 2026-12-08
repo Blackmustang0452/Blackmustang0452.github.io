@@ -4,6 +4,7 @@
   --fg: #252b2a;
   --muted: #616b66;
   --accent: var(--section-accent-light, #365f50);
+  --brand-ink: #365f50;
   --line: #dcddd6;
   --panel: #f0f1eb;
   --reverse: #fff;
@@ -17,6 +18,7 @@
     --fg: #e9ece5;
     --muted: #b3bcb5;
     --accent: var(--section-accent-dark, #b7d2bf);
+    --brand-ink: #b7d2bf;
     --line: #424b44;
     --panel: #282f29;
     --reverse: #1e2320;
@@ -28,6 +30,7 @@
   --fg: #e9ece5;
   --muted: #b3bcb5;
   --accent: var(--section-accent-dark, #b7d2bf);
+    --brand-ink: #b7d2bf;
   --line: #424b44;
   --panel: #282f29;
   --reverse: #1e2320;
@@ -51,8 +54,6 @@ button { cursor: pointer; }
 .site-head .wrap { max-width: 1360px; }
 .nav { min-height: 80px; display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 24px; }
 .brand { display: flex; align-items: center; gap: 12px; min-width: 0; color: var(--fg); text-decoration: none; font-size: .92rem; line-height: 1.4; font-weight: 550; }
-.mark { flex-shrink: 0; font: 30px/1 var(--serif); }
-.mark span { color: var(--accent); }
 .nav nav { display: flex; align-items: center; gap: 24px; flex-shrink: 0; }
 .nav nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); font-size: .9rem; text-decoration: none; white-space: nowrap; }
 .nav nav a:hover, .nav nav a[aria-current] { color: var(--fg); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 8px; }
@@ -143,7 +144,6 @@ button { cursor: pointer; }
   .wrap { width: calc(100% - 40px); }
   .nav { min-height: 76px; gap: 12px; }
   .brand { font-size: .75rem; gap: 8px; }
-  .mark { font-size: 26px; }
   .nav nav { gap: 12px; }
   .nav nav a { font-size: .82rem; }
   .theme { font-size: 21px; }
@@ -167,7 +167,6 @@ button { cursor: pointer; }
   .brand { font-size: .69rem; }
   .nav { gap: 8px; }
   .nav nav { gap: 8px; }
-  .mark { display: none; }
 }
 
 /* The portal and its sections share type and spacing, with a restrained palette shift. */
@@ -254,3 +253,7 @@ button { cursor: pointer; }
 @media (max-width: 760px) {
   .personal-quote { margin-top: 24px; }
 }
+
+.brand-logo { display: block; width: 44px; height: 62px; flex-shrink: 0; }
+.brand-logo svg { display: block; width: 100%; height: 100%; }
+.brand-logo g { fill: var(--brand-ink); }
