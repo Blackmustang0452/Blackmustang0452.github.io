@@ -7,7 +7,7 @@ const {post}=Astro.props;
 <Layout title={post.title} description={post.subtitle} active="notes">
 <div class="wrap article-frame"><a class="back" href="/notes/">← 全部笔记</a>
 <article class="essay">
-<header class="essay-header"><p class="eyebrow">笔记 {post.num} / {post.type}</p><h1>{post.title}</h1><p class="lede">{post.subtitle}</p><div class="byline"><span>Karry Wang</span><time datetime={post.date}>2026 年 12 月 8 日</time><span>{post.time}</span></div></header>
+<header class="essay-header"><p class="eyebrow">{post.type}</p><h1>{post.title}</h1><p class="lede">{post.subtitle}</p><div class="byline"><span>Karry Wang</span><time datetime={post.date}>2026 年 12 月 8 日</time><span>{post.time}</span></div></header>
 <div class="essay-grid">
 <nav class="toc" aria-label="本文目录"><span>本文目录</span><ol>{post.sections.map(([h],i)=><li><a href={'#part-'+(i+1)}>{h}</a></li>)}<li><a href="#sources">原始来源</a></li></ol></nav>
 <div class="reading"><aside class="takeaway"><p class="eyebrow">要点</p><p>{post.takeaway}</p></aside>

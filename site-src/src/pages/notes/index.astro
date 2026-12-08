@@ -1,10 +1,24 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import NoteCard from '../../components/NoteCard.astro';
 import { posts, tagLabels } from '../../data/posts.js';
-const tags = [...new Set(posts.flatMap(p => p.tags))];
+const tags = [...new Set(posts.flatMap(post => post.tags))];
 ---
 <Layout title="笔记" active="notes">
-<div class="wrap block page"><p class="eyebrow">研究笔记 / 索引</p><h1>笔记</h1><p class="lede">细读概念与论文，思考如何检验一个解释。</p>
-<div class="filters" hidden><label for="q">搜索笔记</label><input id="q" type="search" placeholder="试试 SAE 或扩散" /><div class="chips" aria-label="按主题筛选">{['All',...tags].map((t,i)=><button type="button" data-tag={t} aria-pressed={i===0?'true':'false'}>{t === 'All' ? '全部' : tagLabels[t] || t}</button>)}</div><p id="count" role="status"></p></div>
-<div class="note-list">{posts.map(p=><article class="note-row" data-note data-tags={p.tags.join('|')}><div class="row-meta"><span>{p.num} / {p.type}</span><span>{p.time}</span></div><div><h2><a href={'/notes/'+p.slug+'/'}>{p.title}</a></h2><p>{p.subtitle}</p><div class="tags">{p.tags.map(t=><span>{tagLabels[t] || t}</span>)}</div></div></article>)}</div></div>
+  <div class="wrap notes-page">
+    <header class="page-heading">
+      <h1>研究笔记</h1>
+      <p class="lede">细读概念与论文，思考如何检验一个解释。</p>
+    </header>
+    <div class="filters" hidden>
+      <div class="filter-heading">
+        <p id="count" role="status"></p>
+        <label class="search-field" for="q"><span>搜索笔记</span><input id="q" type="search" placeholder="试试 SAE 或扩散" /></label>
+      </div>
+      <div class="chips" role="group" aria-label="按主题筛选">
+        {['All', ...tags].map((tag, index) => <button type="button" data-tag={tag} aria-pressed={index === 0 ? 'true' : 'false'}>{tag === 'All' ? '全部' : tagLabels[tag] || tag}</button>)}
+      </div>
+    </div>
+    <div class="note-grid">{posts.map((post, index) => <NoteCard post={post} index={index} showTags />)}</div>
+  </div>
 </Layout>
