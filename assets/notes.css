@@ -74,6 +74,13 @@ button { cursor: pointer; }
 .card-link { display: block; color: var(--fg); text-decoration: none; }
 .note-cover { position: relative; overflow: hidden; aspect-ratio: 4 / 3; background: var(--panel); margin-bottom: 18px; }
 .note-cover img { position: absolute; top: 50%; left: var(--cover-offset); width: 300%; height: auto; max-width: none; transform: translateY(-50%); }
+.article-cover { overflow: hidden; aspect-ratio: 4 / 3; background: #f4f2ec; margin-bottom: 18px; }
+.article-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.article-cover-link { display: block; min-width: 0; }
+.article-cover-link .article-cover, .article-cover-link .note-cover { margin-bottom: 0; }
+.safety-feature .safety-meta { flex-direction: row; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 12px; }
+.essay-list article { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 28px; align-items: start; }
+@media (max-width: 600px) { .essay-list article { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
 .card-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 9px; color: var(--muted); font-size: .79rem; }
 .note-card h2 { font-size: 1.42rem; line-height: 1.55; margin-bottom: 9px; text-wrap: pretty; }
 .card-link:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }

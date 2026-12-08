@@ -1,6 +1,7 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import { getArticles, formatDate } from '../../../data/articles.js';
+import ArticleCover from '../../../components/ArticleCover.astro';
 const posts = await getArticles('safety');
 ---
 <Layout title="AI 安全" section="safety">
@@ -9,7 +10,7 @@ const posts = await getArticles('safety');
     <div class="safety-introduction"><p>这里记录 AI 与安全研究的交汇。从密码学的公开进展开始，逐步走近具体问题与证据。</p><a href="/research/interpretability/">也看看机制可解释性</a></div>
     <section class="safety-library" aria-labelledby="safety-notes">
       <div class="section-head"><h2 id="safety-notes">研究与阅读</h2></div>
-      {posts.map(post => <article class="safety-feature"><div class="safety-meta"><span>{post.type.split(' / ')[0]}{post.draft ? ' · 本地草稿' : ''}</span><time datetime={post.date}>{formatDate(post.date)}</time></div><div><h2><a href={post.url}>{post.title}</a></h2><p>{post.subtitle}</p><span class="article-time">{post.time}</span></div></article>)}
+      {posts.map(post => <article class="safety-feature"><a class="article-cover-link" href={post.url} aria-label={post.title}><ArticleCover post={post} /></a><div><div class="safety-meta"><span>{post.type.split(' / ')[0]}{post.draft ? ' · 本地草稿' : ''}</span><time datetime={post.date}>{formatDate(post.date)}</time></div><h2><a href={post.url}>{post.title}</a></h2><p>{post.subtitle}</p><span class="article-time">{post.time}</span></div></article>)}
     </section>
   </div>
 </Layout>

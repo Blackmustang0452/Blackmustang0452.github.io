@@ -1,0 +1,8 @@
+---
+import { Image } from 'astro:assets';
+import { coverUrl } from '../data/article-covers.js';
+const { post } = Astro.props;
+---
+{post.cover ? <div class="article-cover"><Image src={post.cover} alt="" widths={[400, 800]} sizes="(max-width: 760px) calc(100vw - 40px), 400px" format="webp" quality={85} loading="lazy" decoding="async" /></div>
+  : post.coverIndex !== undefined ? <div class="note-cover" style={'--cover-offset: ' + post.coverIndex * -100 + '%'}><img src="/assets/research-covers.webp" alt="" width="2172" height="724" loading="lazy" decoding="async" /></div>
+  : <div class="article-cover"><img src={coverUrl(post)} alt="" width="800" height="600" loading="lazy" decoding="async" /></div>}

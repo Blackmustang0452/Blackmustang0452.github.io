@@ -1,15 +1,12 @@
 ---
-import { Image } from 'astro:assets';
-import cover from '../assets/research-covers.png';
+import ArticleCover from './ArticleCover.astro';
 import { tagLabels } from '../data/posts.js';
 const { post, showTags = false } = Astro.props;
 const titleId = post.slug + '-title';
 ---
 <article class="note-card" data-note data-tags={post.tags.join('|')}>
   <a class="card-link" href={post.url} aria-labelledby={titleId}>
-    <div class="note-cover" style={'--cover-offset: ' + post.coverIndex * -100 + '%'}>
-      <Image src={cover} alt="" format="webp" quality={80} loading="lazy" decoding="async" />
-    </div>
+    <ArticleCover post={post} />
     <div class="card-meta"><span>{post.type}{post.draft ? ' · 本地草稿' : ''}</span><span>{post.time}</span></div>
     <h2 id={titleId}>{post.title}</h2>
     <p class="card-description">{post.subtitle}</p>
