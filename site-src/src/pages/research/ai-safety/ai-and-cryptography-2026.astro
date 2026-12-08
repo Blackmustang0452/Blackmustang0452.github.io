@@ -1,0 +1,20 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { safetyArticle as post } from '../../../data/safety.js';
+---
+<Layout title={post.title} description={post.subtitle} section="safety">
+  <div class="wrap article-frame">
+    <a class="back" href="/research/ai-safety/">← AI 安全</a>
+    <article class="essay">
+      <header class="essay-header"><p class="eyebrow">公开资料综述 / AI 辅助整理</p><h1>{post.title}</h1><p class="lede">{post.subtitle}</p><div class="byline"><span>Karry Wang</span><time datetime={post.date}>2026 年 12 月 8 日</time><span>{post.time}</span></div></header>
+      <div class="essay-grid">
+        <nav class="toc" aria-label="本文目录"><span>本文目录</span><ol>{post.sections.map(section => <li><a href={'#' + section.id}>{section.title}</a></li>)}<li><a href="#sources">原始来源</a></li></ol></nav>
+        <div class="reading">
+          <aside class="takeaway"><p class="eyebrow">阅读提要</p><p>{post.takeaway}</p></aside>
+          {post.sections.map(section => <section id={section.id}><h2>{section.title}</h2>{section.paragraphs.map(paragraph => <p>{paragraph.text}{paragraph.refs.length > 0 && <span class="paragraph-sources">{paragraph.refs.map(index => <a href={post.refs[index].url}>{post.refs[index].label}</a>)}</span>}</p>)}</section>)}
+          <section id="sources"><h2>原始来源</h2><ol>{post.refs.map(ref => <li><a href={ref.url}>{ref.label}</a></li>)}</ol></section>
+        </div>
+      </div>
+    </article>
+  </div>
+</Layout>

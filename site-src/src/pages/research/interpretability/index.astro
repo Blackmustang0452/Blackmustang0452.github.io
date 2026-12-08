@@ -1,0 +1,19 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import NoteCard from '../../../components/NoteCard.astro';
+import { posts } from '../../../data/posts.js';
+---
+<Layout section="interpretability">
+  <section class="wrap notebook-cover">
+    <p class="eyebrow">BlackMustang's Interpretablility</p>
+    <h1>拆开黑盒-模型内部机制可解释性研究</h1>
+    <p class="lede">记录机制可解释性、稀疏自编码器，以及解释一次推荐所需要的证据。</p>
+  </section>
+  <section class="wrap notebook-library" aria-labelledby="notes-title">
+    <div class="section-head">
+      <h2 id="notes-title">研究笔记</h2>
+      <a href="/notes/">浏览全部笔记</a>
+    </div>
+    <div class="note-grid">{posts.map((post, index) => <NoteCard post={post} index={index} />)}</div>
+  </section>
+</Layout>

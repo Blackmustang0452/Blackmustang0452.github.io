@@ -1,17 +1,18 @@
 ---
-import { siteName, siteDescription } from '../data/site.js';
-const { title, description = siteDescription, active = '' } = Astro.props;
+import { siteName, siteDescription, personalName, personalDescription } from '../data/site.js';
+const { title, section = 'interpretability', active = section, description = section === 'interpretability' ? siteDescription : personalDescription } = Astro.props;
+const titleSuffix = section === 'interpretability' ? siteName : personalName;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-section={section}>
 <head>
 <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>{title ? title + ' · ' + siteName : siteName}</title>
+<title>{title ? title + ' · ' + titleSuffix : titleSuffix}</title>
 <meta name="description" content={description} /><link rel="canonical" href={canonical} />
 <link rel="alternate" type="application/rss+xml" title={siteName} href="/rss.xml" />
 <link rel="icon" href="/assets/notes.svg" type="image/svg+xml" />
-<link rel="stylesheet" href="/assets/notes.css?v=research-gallery" />
+<link rel="stylesheet" href="/assets/notes.css?v=personal-portal" />
 <script is:inline>try { const t=localStorage.getItem('notes-theme'); if(t==='dark'||t==='light') document.documentElement.dataset.theme=t; } catch {}</script>
 <script src="/assets/notes.js" defer is:inline></script>
 </head>
@@ -19,8 +20,14 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 <a class="skip" href="#main">跳到正文</a>
 <div class="progress" aria-hidden="true"></div>
 <header class="site-head"><div class="wrap nav">
-  <a class="brand" href="/"><span class="mark" aria-hidden="true">B<span>.</span></span><span>{siteName}</span></a>
-  <nav aria-label="主导航"><a href="/notes/" aria-current={active === 'notes' ? 'page' : undefined}>笔记</a><a href="/about/" aria-current={active === 'about' ? 'page' : undefined}>关于</a><button class="theme" type="button" aria-label="切换深色模式" aria-pressed="false"><span aria-hidden="true">◐</span></button></nav>
+  <a class="brand" href="/"><span class="mark" aria-hidden="true">B<span>.</span></span><span>{personalName}</span></a>
+  <nav aria-label="主导航">
+    <a href="/research/interpretability/" aria-current={active === 'interpretability' ? 'location' : undefined}>可解释性</a>
+    <a href="/research/ai-safety/" aria-current={active === 'safety' ? 'location' : undefined}>AI 安全</a>
+    <a href="/essays/" aria-current={active === 'essays' ? 'location' : undefined}>随笔</a>
+    <a href="/about/" aria-current={active === 'about' ? 'page' : undefined}>关于</a>
+  </nav>
+  <button class="theme" type="button" aria-label="切换深色模式" aria-pressed="false"><span aria-hidden="true">◐</span></button>
 </div></header>
 <main id="main" tabindex="-1"><slot /></main>
 <footer class="site-foot wrap"><span>© 2026 Karry Wang</span><div><a href="https://github.com/Blackmustang0452">GitHub ↗</a><a href="/rss.xml">RSS</a></div></footer>

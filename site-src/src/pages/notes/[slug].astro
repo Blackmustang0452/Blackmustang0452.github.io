@@ -4,7 +4,7 @@ import { posts } from '../../data/posts.js';
 export function getStaticPaths() { return posts.map(post=>({params:{slug:post.slug},props:{post}})); }
 const {post}=Astro.props;
 ---
-<Layout title={post.title} description={post.subtitle} active="notes">
+<Layout title={post.title} description={post.subtitle} active="interpretability">
 <div class="wrap article-frame"><a class="back" href="/notes/">← 全部笔记</a>
 <article class="essay">
 <header class="essay-header"><p class="eyebrow">{post.type}</p><h1>{post.title}</h1><p class="lede">{post.subtitle}</p><div class="byline"><span>Karry Wang</span><time datetime={post.date}>2026 年 12 月 8 日</time><span>{post.time}</span></div></header>

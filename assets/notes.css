@@ -1,9 +1,9 @@
 :root {
   color-scheme: light;
-  --bg: #faf9f6;
+  --bg: var(--section-bg-light, #faf9f6);
   --fg: #252b2a;
   --muted: #616b66;
-  --accent: #365f50;
+  --accent: var(--section-accent-light, #365f50);
   --line: #dcddd6;
   --panel: #f0f1eb;
   --reverse: #fff;
@@ -13,10 +13,10 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;
-    --bg: #1e2320;
+    --bg: var(--section-bg-dark, #1e2320);
     --fg: #e9ece5;
     --muted: #b3bcb5;
-    --accent: #b7d2bf;
+    --accent: var(--section-accent-dark, #b7d2bf);
     --line: #424b44;
     --panel: #282f29;
     --reverse: #1e2320;
@@ -24,10 +24,10 @@
 }
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #1e2320;
+  --bg: var(--section-bg-dark, #1e2320);
   --fg: #e9ece5;
   --muted: #b3bcb5;
-  --accent: #b7d2bf;
+  --accent: var(--section-accent-dark, #b7d2bf);
   --line: #424b44;
   --panel: #282f29;
   --reverse: #1e2320;
@@ -49,7 +49,7 @@ button { cursor: pointer; }
 
 /* Navigation stays quiet so the research leads the page. */
 .site-head .wrap { max-width: 1360px; }
-.nav { min-height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.nav { min-height: 80px; display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 24px; }
 .brand { display: flex; align-items: center; gap: 12px; min-width: 0; color: var(--fg); text-decoration: none; font-size: .92rem; line-height: 1.4; font-weight: 550; }
 .mark { flex-shrink: 0; font: 30px/1 var(--serif); }
 .mark span { color: var(--accent); }
@@ -168,4 +168,77 @@ button { cursor: pointer; }
   .nav { gap: 8px; }
   .nav nav { gap: 8px; }
   .mark { display: none; }
+}
+
+/* The portal and its sections share type and spacing, with a restrained palette shift. */
+:root[data-section='safety'] {
+  --section-bg-light: #f6f8f9;
+  --section-bg-dark: #1d2429;
+  --section-accent-light: #365c70;
+  --section-accent-dark: #b0cbd8;
+}
+:root[data-section='essays'] {
+  --section-bg-light: #f8f5ef;
+  --section-bg-dark: #27241f;
+  --section-accent-light: #6b5545;
+  --section-accent-dark: #d8c4ac;
+}
+.text-link { display: inline-flex; align-items: center; min-height: 44px; font-size: .92rem; }
+.personal-home { padding-block: 96px 100px; }
+.personal-intro { display: grid; grid-template-columns: 1fr 1.35fr; gap: 72px; }
+.personal-name h1 { font-size: clamp(2.6rem, 5vw, 4.5rem); line-height: 1.25; }
+.personal-name p { margin-top: 18px; color: var(--muted); font-size: .92rem; }
+.personal-copy { max-width: 38em; }
+.personal-copy p { margin-bottom: 18px; color: var(--muted); line-height: 1.95; }
+.personal-copy .personal-lede { color: var(--fg); font: 1.3rem/1.9 var(--serif); }
+.directions { margin-top: 86px; }
+.directions > h2 { margin-bottom: 24px; font: 500 1rem/1.6 var(--sans); }
+.direction-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; }
+.direction { padding-block: 26px 12px; border-top: 1px solid var(--line); color: var(--fg); text-decoration: none; }
+.direction h3 { margin-bottom: 14px; font-size: 1.65rem; }
+.direction p { max-width: 25em; color: var(--muted); font-size: .95rem; line-height: 1.85; }
+.direction > span { display: block; margin-top: 24px; color: var(--accent); font-size: .83rem; }
+.direction:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.direction-essays > span { color: var(--muted); }
+.notebook-cover > .eyebrow { margin-bottom: 14px; }
+.about-body blockquote { margin: 30px 0; padding-left: 24px; border-left: 2px solid var(--line); color: var(--muted); }
+.safety-page { padding-bottom: 100px; }
+.safety-introduction { display: flex; justify-content: space-between; gap: 24px; padding-block: 0 30px; color: var(--muted); font-size: .93rem; }
+.safety-introduction p { max-width: 40em; }
+.safety-introduction a { align-self: start; flex-shrink: 0; }
+.safety-feature { display: grid; grid-template-columns: 220px minmax(0, 760px); gap: 48px; padding-block: 16px 28px; }
+.safety-meta { display: flex; flex-direction: column; gap: 8px; color: var(--muted); font-size: .82rem; }
+.safety-feature h2 { margin-bottom: 14px; font-size: 1.9rem; }
+.safety-feature h2 a { color: var(--fg); text-decoration: none; }
+.safety-feature h2 a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+.safety-feature p { color: var(--muted); line-height: 1.85; }
+.article-time { display: block; margin-top: 18px; font-size: .82rem; color: var(--muted); }
+.reading section p + p { margin-top: 22px; }
+.paragraph-sources { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 9px; font: .78rem/1.75 var(--sans); }
+.essays-page { max-width: 760px; padding-block: 96px 100px; min-height: 72vh; }
+.essays-page header h1 { font-size: clamp(2.3rem, 4vw, 3.25rem); margin-bottom: 20px; }
+.essays-waiting { max-width: 32em; padding-block: 64px 32px; }
+.essays-waiting h2 { margin-bottom: 16px; font-size: 1.4rem; }
+.essays-waiting p { color: var(--muted); font: 1.12rem/2 var(--serif); }
+@media (max-width: 960px) {
+  .personal-intro { grid-template-columns: 1fr 1.4fr; gap: 40px; }
+  .direction-grid { gap: 24px; }
+}
+@media (max-width: 760px) {
+  .nav { grid-template-columns: 1fr auto; padding-block: 16px 6px; row-gap: 0; }
+  .nav nav { grid-column: 1 / -1; grid-row: 2; justify-content: space-between; gap: 12px; }
+  .nav > .theme { grid-row: 1; grid-column: 2; }
+  .personal-home { padding-block: 56px 64px; }
+  .personal-intro { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .personal-name p { margin-top: 10px; }
+  .directions { margin-top: 48px; }
+  .direction-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .direction { padding-block: 24px 12px; }
+  .direction > span { margin-top: 16px; }
+  .safety-introduction { flex-direction: column; gap: 14px; }
+  .safety-feature { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .safety-meta { flex-direction: row; flex-wrap: wrap; gap: 8px 20px; }
+  .safety-feature h2 { font-size: 1.6rem; }
+  .essays-page { padding-block: 56px 64px; }
+  .essays-waiting { padding-top: 48px; }
 }

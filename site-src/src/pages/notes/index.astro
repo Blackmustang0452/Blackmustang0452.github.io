@@ -4,7 +4,7 @@ import NoteCard from '../../components/NoteCard.astro';
 import { posts, tagLabels } from '../../data/posts.js';
 const tags = [...new Set(posts.flatMap(post => post.tags))];
 ---
-<Layout title="笔记" active="notes">
+<Layout title="笔记" active="interpretability">
   <div class="wrap notes-page">
     <header class="page-heading">
       <h1>研究笔记</h1>
