@@ -52,4 +52,4 @@ for (const relative of previous) {
   if (!current.has(relative)) await rm(generatedPath(relative), { force: true });
 }
 await writeFile(manifest, JSON.stringify(files, null, 2) + '\n');
-console.log('\n发布文件已准备好。打开 GitHub Desktop，检查更改后 Commit to main → Push origin。');
+console.log('\n发布文件已准备好。提交并推送后，GitHub 会自动构建并发布网站。');

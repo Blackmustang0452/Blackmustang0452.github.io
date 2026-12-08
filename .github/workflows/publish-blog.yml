@@ -1,0 +1,56 @@
+name: Publish blog
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site-src/**'
+      - '.github/workflows/publish-blog.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: blog-publish-main
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pages: write
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
+    defaults:
+      run:
+        working-directory: site-src
+    steps:
+      - name: Check out the latest uploaded documents
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: site-src/package-lock.json
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Check document import rules
+        run: npm test
+      - name: Typeset articles and build the website
+        run: npm run prepare:publish
+      - name: Save generated website files
+        id: generated
+        run: node scripts/commit-generated.mjs
+      - name: Publish and verify the live website
+        if: steps.generated.outputs.superseded != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BLOG_BUILD_SHA: ${{ steps.generated.outputs.sha }}
+        run: node scripts/publish-pages.mjs

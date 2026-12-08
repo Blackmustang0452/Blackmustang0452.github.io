@@ -1,10 +1,10 @@
 import { defineCollection, z } from 'astro:content';
-import { glob } from 'astro/loaders';
+import { articleLoader } from './loaders/articles.js';
 
 const articles = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/articles' }),
+  loader: articleLoader(),
   schema: z.object({
-    slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, '文章地址只能使用小写英文、数字和连字符'),
+    slug: z.string().regex(/^[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)*$/u, '文章地址只能使用文字、数字和连字符'),
     category: z.enum(['interpretability', 'safety', 'essays']),
     title: z.string().min(1),
     subtitle: z.string().default(''),

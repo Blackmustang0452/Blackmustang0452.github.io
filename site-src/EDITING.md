@@ -1,89 +1,117 @@
-# Windows 本地写作与发布
+# 写好 Markdown，上传即发布
 
-每篇文章现在都是独立的 Markdown 文件。正文在 `site-src/src/content/articles/`；不要直接修改仓库根目录的 HTML，它们是生成文件。三个栏目、目录和 RSS 会自动随文章更新。
+日常发布不需要 GitHub Desktop、Node.js 或终端。用你喜欢的本地 Markdown 编辑器写作，在 GitHub 网页上传即可。
 
-## 首次准备，只做一次
+## 三个上传入口
 
-1. 安装 [GitHub Desktop](https://desktop.github.com/download/)、[VS Code](https://code.visualstudio.com/download) 和 [Node.js](https://nodejs.org/en/download)。Node 选择 Windows 安装包，使用 24 LTS 或更新的受支持 LTS 版本。安装后重启 VS Code。
-2. 在 GitHub Desktop 登录自己的 GitHub 账号，选择 **File → Clone repository → URL**，输入 `https://github.com/Blackmustang0452/Blackmustang0452.github.io`。例如克隆到 `D:\Blog\Blackmustang0452.github.io`。
-3. 在 Desktop 选择 **Repository → Open in Visual Studio Code**。若没有该选项，先在 **File → Options → Integrations → External editor** 选择 VS Code。也可用 VS Code 的“打开文件夹”打开刚克隆的整个仓库；不要只打开 `site-src`。
-4. VS Code 选择 **终端 → 运行任务 → 博客：首次安装依赖**，等待成功。以后只有依赖更新时才需再次运行。
+| 栏目 | 点这里上传 Markdown |
+| --- | --- |
+| 机制可解释性 | [上传到可解释性栏目](https://github.com/Blackmustang0452/Blackmustang0452.github.io/upload/main/site-src/src/content/articles/interpretability) |
+| AI 安全 | [上传到 AI 安全栏目](https://github.com/Blackmustang0452/Blackmustang0452.github.io/upload/main/site-src/src/content/articles/safety) |
+| 散文随笔 | [上传到散文随笔栏目](https://github.com/Blackmustang0452/Blackmustang0452.github.io/upload/main/site-src/src/content/articles/essays) |
 
-任务已为 Windows 使用 `npm.cmd`，无需修改 PowerShell 执行策略。
+## 日常发布，只需三步
 
-## 日常写作
+1. 在本地写好 `.md` 文件。第一行写 `# 文章标题`，空一行后写正文；章节使用 `##`。
+2. 点上面对应栏目的上传入口，拖入文件。也可以进入仓库对应目录，选择 **Add file → Upload files**。
+3. 点击 **Commit changes**，选择直接提交到 `main`。系统会自动排版、更新栏目、目录和 RSS，再发布到博客。
 
-1. 写作前在 GitHub Desktop 点击 **Fetch origin**；如有更新，点击 **Pull origin**。
-2. 修改已有文章，或复制 `site-src/templates/` 中对应的模板，到 `site-src/src/content/articles/` 并改名，例如 `understanding-a-feature.md`。
-3. 修改文件开头两个 `---` 之间的资料。`slug` 是文章地址，使用小写英文、数字和连字符；发布后尽量不要更改。`date` 改为实际日期，保留双引号；`title` 为标题。
-4. 正文写在第二个 `---` 之后。`##` 是章节标题，会自动加入文章目录。不要重复写一个一级文章标题。
-5. 保存文件。按 **Ctrl+K，再按 V**，打开右侧 Markdown 预览；也可以点击右上角“打开侧边预览”。
+发布通常需要几分钟。[查看自动发布状态](https://github.com/Blackmustang0452/Blackmustang0452.github.io/actions/workflows/publish-blog.yml)。名称为 **Publish blog** 的流程变绿后，打开 [博客](https://blackmustang0452.github.io/)。流程会核对线上文件，确认发布结果与构建一致。
 
-| `category` | 栏目 | 文章地址 |
-| --- | --- | --- |
-| `interpretability` | 机制可解释性 | `/notes/文章-slug/` |
-| `safety` | AI 安全 | `/research/ai-safety/文章-slug/` |
-| `essays` | 散文随笔 | `/essays/文章-slug/` |
-
-`draft: true` 会在本地整站预览中显示草稿标记，正式构建时不会生成这篇网页，也不会加入 RSS。准备公开时改为 `draft: false`。这个仓库是公开的；未公开研究请放在被 Git 忽略的本地 `drafts/` 文件夹，或留在仓库之外，确认可公开后再移入文章目录。
-
-`time` 为可选阅读时间，`takeaway` 是可选阅读提要，`tags` 可填写多个标签。可解释性列表的 `coverIndex` 可设为 `0`、`1`、`2`，选择现有三种封面。同一天的文章用较小的 `order` 排在前面。
-
-## 图片、代码与来源
-
-图片放在文章目录下的 `images/` 中，使用相对路径，编辑器和网站都能显示：
+普通文章示例：
 
 ```markdown
-![稀疏特征的激活分布](./images/feature-activation.png)
+# 关于神经元的一次观察
+
+从这里开始写正文。用空行分段。
+
+## 问题从哪里来
+
+继续写下分析与观察。
+
+## 还想追问什么
+
+记录值得继续研究的问题。
+```
+
+## 系统会自动补什么
+
+- **标题**：从开头的 `# 标题` 提取，只显示一次；没有时使用文件名。
+- **栏目**：根据你选择的上传文件夹决定。
+- **文章地址**：根据文件名生成，支持中文。比如 `一次观察.md` 对应 `/notes/一次观察/`（上传到可解释性栏目时）。发布后尽量不要改文件名，以免改变文章地址。
+- **日期**：采用这份文件首次提交到 Git 的日期，按北京时间计算；后续修改正文不会改变发布日期。
+- **排版**：自动套用网站现有字体、行宽、明暗主题，并从 `##` 标题生成目录。
+- **索引与 RSS**：自动更新对应栏目、可解释性搜索索引和 RSS。
+
+原有四篇文章放在文章目录的上一层，保留原地址和来源。新文章优先上传到三个栏目文件夹。上传到文章根目录且没有指定栏目时，默认归入散文随笔。
+
+## 配图一起上传
+
+最方便的做法是在本地建立一个文章文件夹，里面放 `.md` 和图片，再把整个文件夹拖入上传页面，例如：
+
+```text
+feature-observation/
+  一次观察.md
+  images/
+    activation.png
+```
+
+文章里使用相对路径：
+
+```markdown
+![稀疏特征的激活分布](./images/activation.png)
 
 *图 1：这里写图注。*
 ```
 
-VS Code 支持拖入、粘贴图片。此仓库已设置自动复制到 `images/文章文件名/`；保存后确认生成的图片文件也出现在 GitHub Desktop 更改列表中。
+正文中使用的是 `./images/activation.png`，上传后也必须保留对应的 `images/` 子文件夹。仅保存在你电脑上的图片不会自动上传。
 
-代码使用三个反引号围住，第一行可标注 `python` 等语言；表格、引用、列表也可直接使用 Markdown。普通链接写成 `[链接文字](https://example.com)`。
+代码块、列表、引用和表格均支持 Markdown。复杂公式或交互图表需要另行适配。
 
-文件头的来源列表这样写，页面末尾会自动生成“原始来源”：
+## 可选资料与草稿
+
+想设置简介、标签、固定地址或来源时，可在文章开头添加资料；不用把每一项都填满：
 
 ```yaml
+---
+subtitle: "用一句话介绍文章"
+tags: ["SAE", "叠加"]
+date: "2026-12-08"
+slug: "my-fixed-address"
+draft: false
 refs:
   - label: "论文名称"
     url: "https://example.com/paper"
+---
 ```
 
-已有文章中的 `<div class="legacy-anchor">` 用于保留旧章节链接，可原样留下。密码学综述中的来源链接也已保留。
+然后写 `# 文章标题` 和正文。`slug`、`category`、`title`、`date` 等明确填写的值优先于自动推断。日期用双引号包住，栏目值为 `interpretability`、`safety` 或 `essays`。
 
-## 看最终网页效果
+**普通 Markdown 上传并提交后会公开发布。** `draft: true` 会阻止生成网页和 RSS 条目，但这份文件仍在公开 GitHub 仓库里。未公开研究请保留在电脑上，确认可公开后再上传。
 
-1. VS Code 选择 **终端 → 运行任务 → 博客：实时预览**。
-2. 浏览器打开终端显示的本地地址，默认 `http://127.0.0.1:4321/`。若端口被占用，Astro 会显示实际端口。
-3. 修改文章后按 **Ctrl+S**，浏览器随之更新。这是网站实际排版；编辑器右侧预览用于快速查看正文格式。
-4. 结束时在对应终端按 **Ctrl+C**。预览本身不会发布内容。
+`site-src/templates/` 中也有三个栏目模板；模板默认 `draft: true`，发布前需改为 `false`。
 
-## 发布到博客
+## 修改、删除与失败处理
 
-1. 确认准备公开的文章已设为 `draft: false`，保存所有文件。
-2. 在 VS Code 按 **Ctrl+Shift+B**，运行 **博客：准备发布**。它会验证文章资料、构建网站、更新根目录静态产物；失败时先修正错误，不要提交旧产物。
-3. 看到“发布文件已准备好”后，切到 GitHub Desktop，检查更改；文章文件、图片、根目录生成文件和 `.site-build-files.json` 都要一起提交。
-4. 左下角填写更新说明，例如“新增一篇 SAE 笔记”，点击 **Commit to main**，再点击 **Push origin**。
-5. 等待 GitHub Pages 发布完成后访问 `https://blackmustang0452.github.io/`。可在仓库 **Actions** 中查看 `pages build and deployment` 状态。
+- 修改文章：本地改好后，在同一目录上传同名文件覆盖，再提交即可。
+- 删除文章：在 GitHub 删除对应 `.md`，提交后系统会清理旧网页并更新列表与 RSS。
+- 发布失败：打开 **Publish blog** 的红色运行记录，查看失败步骤。通常是资料格式、重复文章地址或图片路径有误。修正后再次提交即可，不需要改 Pages 设置或添加令牌。
+- 手动重试：打开发布流程页面，点 **Run workflow**。失败流程也可点 **Re-run failed jobs**。
+- 回退：按需恢复旧文章内容再提交，会重新构建发布。不要强制推送历史。
 
-不需要写终端命令，不需要新增 CMS，也不需要调整 Pages 设置。只点 Push 而没有先“准备发布”，线上仍会显示上一次构建的文章。
+## 可选：在电脑上预览整站
 
-## 删除、改地址与回退
+只想上传发布可以跳过本节。如果希望发布前看到网站真实排版，再安装 VS Code、Node.js 24 LTS（或更新的受支持 LTS）和 GitHub Desktop。
 
-删除文章后也需运行“准备发布”。同步脚本使用 `.site-build-files.json` 记录生成文件，仅清理其中已过时的产物，不会清理 README、源文件或 `.nojekyll`。正式文章需要保留旧链接时，请先安排重定向再改 slug。
+1. 克隆仓库，在 VS Code 打开整个仓库文件夹。
+2. **终端 → 运行任务 → 博客：首次安装依赖**。
+3. **终端 → 运行任务 → 博客：实时预览**，在浏览器打开终端里的地址（默认 `http://127.0.0.1:4321/`）。修改后按 **Ctrl+S** 会实时更新。
+4. 写完在 GitHub Desktop 提交并推送 Markdown 和配图即可。自动流程会构建发布，不必先运行“准备发布”。推送后的生成文件会由机器人提交，下次写作前先 **Fetch origin / Pull origin**。
 
-推送前发现写错，可直接修改并重新准备发布。已经发布时，可在 GitHub Desktop 的 **History** 中找到那次提交，右键 **Revert changes in commit**，检查回退内容后再推送；不要使用强制推送。
+VS Code 右侧正文预览快捷键为 **Ctrl+K，再按 V**。模板草稿会出现在本地整站预览中，带草稿标记。
 
-## 开发者命令（备用）
+## 开发者说明
 
-在 `site-src` 文件夹运行：
+Astro 源码在 `site-src/`。GitHub Pages 继续使用 `main` 分支根目录；自动流程会构建、同步根目录、提交生成文件，再通过 Pages build API 主动请求发布并核对线上结果。它只使用当前流程的 GitHub 自动令牌，不需要长期个人令牌，也不会修改 Pages 设置。
 
-```sh
-npm ci
-npm run dev
-npm run prepare:publish
-```
-
-`npm run build` 只构建到 `site-src/dist/`；`npm run prepare:publish` 才会同时同步根目录。新文章会自动更新对应栏目、搜索标签及 RSS。Logo、主题和首页设计继续由现有 Astro 模板维护。
+生成文件清单为 `.site-build-files.json`，仅其中已过时的网页和资源会被清理。源稿、README 和 `.nojekyll` 会保留。`npm run prepare:publish` 与 VS Code 的 **Ctrl+Shift+B** 仍可用于手动生成发布文件。
