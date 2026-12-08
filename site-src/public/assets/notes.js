@@ -10,9 +10,36 @@
  }
  const field=document.querySelector('#q'); if(!field)return;
  const notes=[...document.querySelectorAll('[data-note]')], buttons=[...document.querySelectorAll('[data-tag]')], count=document.querySelector('#count');
- let tag='All'; document.querySelector('.filters').hidden=false;
- const render=()=>{let n=0;const q=field.value.trim().toLowerCase(); for(const card of notes){const show=(tag==='All'||card.dataset.tags.split('|').includes(tag))&&card.textContent.toLowerCase().includes(q);card.hidden=!show;n+=Number(show)}count.textContent=n?n+' '+(n===1?'note':'notes')+' found.':'No matching notes. Try another keyword or select All.';};
- field.addEventListener('input',render);
- for(const b of buttons)b.addEventListener('click',()=>{tag=b.dataset.tag;for(const a of buttons)a.setAttribute('aria-pressed',String(a===b));render()});
+ const url = new URL(location.href);
+ field.value = url.searchParams.get('q') || '';
+ const requestedTag = url.searchParams.get('tag');
+ let tag = buttons.some(button => button.dataset.tag === requestedTag) ? requestedTag : 'All';
+ document.querySelector('.filters').hidden = false;
+
+ function render() {
+   const query = field.value.trim().toLowerCase();
+   let visible = 0;
+   for (const note of notes) {
+     const matchesTag = tag === 'All' || note.dataset.tags.split('|').includes(tag);
+     note.hidden = !(matchesTag && (note.textContent + ' ' + note.dataset.tags).toLowerCase().includes(query));
+     if (!note.hidden) visible++;
+   }
+   for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.tag === tag));
+   count.textContent = visible ? '找到 ' + visible + ' 篇笔记。' : '没有找到匹配的笔记。请换个关键词，或选择“全部”。';
+ }
+ function updateFilters() {
+   const next = new URL(location.href);
+   if (field.value) next.searchParams.set('q', field.value);
+   else next.searchParams.delete('q');
+   if (tag === 'All') next.searchParams.delete('tag');
+   else next.searchParams.set('tag', tag);
+   history.replaceState(history.state, '', next);
+   render();
+ }
+ field.addEventListener('input', updateFilters);
+ for (const button of buttons) button.addEventListener('click', () => {
+   tag = button.dataset.tag;
+   updateFilters();
+ });
  render();
 })();

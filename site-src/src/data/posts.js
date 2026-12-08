@@ -1,43 +1,48 @@
+export const tagLabels = {
+ SAE: 'SAE', Superposition: '叠加', 'Mechanistic interpretability': '机制可解释性',
+ Sparsity: '稀疏性', BatchTopK: 'BatchTopK', 'Diffusion recommendation': '扩散推荐', 'Feature steering': '特征引导'
+};
+
 export const posts = [
 {
- slug: 'superposition-and-sae', type: 'Foundations', num: '01', time: '4 min read', date: '2026-12-08',
- title: 'Why use a sparse autoencoder?',
- subtitle: 'Superposition offers one explanation for why neurons and concepts need not line up one to one.',
- takeaway: 'An SAE gives us candidate features to investigate. A feature can have a convincing name without being responsible for the model’s decision.',
+ slug: 'superposition-and-sae', type: '基础概念', num: '01', time: '约 4 分钟', date: '2026-12-08',
+ title: '为什么使用稀疏自编码器？',
+ subtitle: '神经元与概念为何不必一一对应？叠加提供了一种解释。',
+ takeaway: '稀疏自编码器（SAE）为我们提供值得研究的候选特征。一个特征即使有令人信服的名称，也未必对模型的决策负责。',
  tags: ['SAE', 'Superposition', 'Mechanistic interpretability'],
  sections: [
- ['The question', 'A hidden layer might have only a few hundred dimensions, yet respond to many more patterns. It is tempting to assign one concept to each neuron, but the architecture does not require the network to organize itself that way.'],
- ['What superposition means', 'A model can represent features along directions that are not orthogonal. A single coordinate can then respond to more than one feature. When features are sparse and seldom occur together, the model can sometimes tolerate the interference. Imagine encoding three signals along three directions in a plane: two coordinates are enough to express all three directions, although combinations can be harder to disentangle. This is a toy illustration, not evidence that every neuron with several apparent roles uses superposition.'],
- ['What an SAE separates', 'A sparse autoencoder maps a hidden vector into a wider set of latent features, activates only a small subset for a given input, and uses their decoder directions to reconstruct the original vector. The strongest activations suggest what a latent might represent. Held-out examples can test the label, and a controlled intervention can test whether the latent affects the output. These tests answer different questions.'],
- ['What this means for recommendation', 'Suppose a feature appears to track interest in science fiction. Its strongest examples might simply contain popular items from that category. A more informative test controls for candidate availability and popularity, then compares the effect of editing the feature with no edit and with a random direction of the same magnitude. Low reconstruction error alone tells us little about whether the model relies on that feature.']
+ ['问题从哪里来', '一个隐藏层可能只有几百个维度，却能对更多种模式作出响应。我们很容易想给每个神经元分配一个概念，但网络架构并没有要求模型按这种方式组织自身。'],
+ ['如何理解叠加', '模型可以沿着彼此不正交的方向表示特征。因此，同一个坐标可能对多个特征作出响应。当特征足够稀疏、很少同时出现时，模型有时能够容忍它们之间的干扰。设想在一个平面中沿三个方向编码三种信号：两个坐标就能表达这三个方向，尽管它们的组合可能更难区分。这只是一个简化示意，并不能证明每个看似承担多种功能的神经元都使用了叠加。'],
+ ['SAE 分离了什么', '稀疏自编码器把隐藏向量映射到一组维度更高的潜在特征。对于给定输入，它只激活其中的一小部分，再利用这些特征的解码方向重建原向量。激活最强的样本可以提示某个潜在特征可能表示什么。留出样本可以用来检验这个标签，受控干预则可以检验该特征是否影响输出。这两种检验回答的是不同的问题。'],
+ ['这对推荐意味着什么', '假设一个特征似乎追踪了用户对科幻内容的兴趣。它激活最强的样本，也可能只是包含了这一类别中的热门物品。更有信息量的检验需要控制候选物品的可用性和流行度，再将编辑该特征的效果，与不编辑以及沿相同幅度的随机方向编辑的效果进行比较。仅凭较低的重建误差，很难判断模型是否依赖这个特征。']
  ],
  refs: [['Toy Models of Superposition', 'https://transformer-circuits.pub/2022/toy_model/index.html']]
 },
 {
- slug: 'topk-and-batchtopk', type: 'Foundations', num: '02', time: '4 min read', date: '2026-12-08',
- title: 'TopK vs. BatchTopK',
- subtitle: 'Should the sparsity budget belong to each example or to the batch as a whole?',
- takeaway: 'BatchTopK lets examples use different numbers of features. When comparing methods, measure how many features actually fire at inference.',
+ slug: 'topk-and-batchtopk', type: '基础概念', num: '02', time: '约 4 分钟', date: '2026-12-08',
+ title: 'TopK 与 BatchTopK',
+ subtitle: '稀疏预算应该分配给每个样本，还是由整个批次共同使用？',
+ takeaway: 'BatchTopK 允许不同样本使用不同数量的特征。比较方法时，需要测量推理阶段实际激活了多少特征。',
  tags: ['SAE', 'Sparsity', 'BatchTopK'],
  sections: [
- ['A fixed budget is a design choice', 'Giving every example the same number of active features makes sparsity easy to control. It also rules out the possibility that a simple representation needs fewer features while a more varied one needs more. TopK and BatchTopK make different choices about where to impose the constraint.'],
- ['How the two methods allocate features', 'TopK retains the K largest candidate activations for each example. BatchTopK pools the candidates from B examples and retains the largest B × K values across the batch. With four examples and an average budget of 32, a possible allocation is 16, 24, 40, and 48. The total is still 128. This is an illustrative allocation, not a measured result.'],
- ['What changes at inference', 'During training, an example can gain or lose a slot depending on which other examples are in its batch. The BatchTopK paper uses an estimated fixed threshold at inference, so that an example can be encoded independently. The resulting average number of active features is something to measure, not assume.'],
- ['How to make the comparison fair', 'Use the same backbone, data, and dictionary width. Match the observed average sparsity at inference before comparing reconstruction, ranking fidelity, and intervention effects. If one group of inputs gets more features, check first whether their activations are simply larger overall.']
+ ['固定预算是一种设计选择', '让每个样本拥有相同数量的激活特征，便于控制稀疏性。但这也排除了另一种可能：简单的表示需要较少特征，而变化更丰富的表示需要更多特征。TopK 与 BatchTopK 对约束应施加在哪里作出了不同选择。'],
+ ['两种方法如何分配特征', 'TopK 为每个样本保留最大的 K 个候选激活值。BatchTopK 则汇集 B 个样本的候选激活，在整个批次中保留最大的 B × K 个值。若有四个样本，平均预算为 32，一种可能的分配是 16、24、40 和 48，总数仍为 128。这只是分配示例，并非实测结果。'],
+ ['推理阶段有什么变化', '训练时，一个样本能获得多少激活名额，取决于同批次中还有哪些样本。BatchTopK 论文在推理阶段采用估计得到的固定阈值，使每个样本可以独立编码。因此，最终平均激活多少特征，需要实际测量。'],
+ ['如何公平比较', '使用相同的主干模型、数据和字典宽度。先匹配推理阶段观测到的平均稀疏度，再比较重建、排序保真度和干预效果。如果某类输入分到了更多特征，首先应检查它们的激活值是否只是整体更大。']
  ],
  refs: [['BatchTopK Sparse Autoencoders', 'https://arxiv.org/abs/2412.06410']]
 },
 {
- slug: 'from-dlm-scope-to-recommendation', type: 'Paper notes', num: '03', time: '5 min read', date: '2026-12-08',
- title: 'From DLM-Scope to diffusion recommendation',
- subtitle: 'Finding a feature, changing a prediction, and explaining a denoising process are three different tests.',
- takeaway: 'A feature can change the final ranking without telling us how the denoiser uses it. Inspect intermediate predictions and keep track of what search contributes.',
+ slug: 'from-dlm-scope-to-recommendation', type: '论文笔记', num: '03', time: '约 5 分钟', date: '2026-12-08',
+ title: '从 DLM-Scope 到扩散推荐',
+ subtitle: '找到特征、改变预测、解释去噪过程，是三种不同的检验。',
+ takeaway: '一个特征可以改变最终排序，却未必告诉我们去噪模型如何使用它。需要检查中间预测，并追踪搜索过程对结果的贡献。',
  tags: ['SAE', 'Diffusion recommendation', 'Feature steering'],
  sections: [
- ['What the two papers study', 'DLM-Scope studies sparse features in discrete diffusion language models. LLaDA-Rec uses discrete diffusion to generate a multi-slot semantic ID for the next item. The original LLaDA-Rec paper does not train an SAE. Reading the papers together suggests how a method might transfer; it does not establish that it has.'],
- ['Why decoding rounds are not enough', 'Early rounds typically have more masked positions. Later rounds can condition on already revealed item codes. If a latent is more active late in decoding, it might respond to the information that has become visible. A plot by round alone cannot establish an effect of timing.'],
- ['Look at what the intervention changes', 'A study might validate a feature label, alter token predictions, or change the final item ranking. These are different outcomes. A language model’s editing result is not evidence about recommendation rankings. And in a recommender, the candidate catalog and search procedure can affect the final ranking even when the change to individual token scores is small.'],
- ['What we can conclude', 'This note compares the papers and outlines questions to ask of a recommender. It does not report a reproduction. Showing that an intervention can change a result also does not establish that the model normally depends on the edited feature.']
+ ['两篇论文各自在研究什么', 'DLM-Scope 研究离散扩散语言模型中的稀疏特征。LLaDA-Rec 则通过离散扩散，为下一个物品生成包含多个槽位的语义 ID。LLaDA-Rec 原论文没有训练 SAE。将两篇论文放在一起阅读，可以提出方法迁移的思路，但尚不能证明这种迁移已经成立。'],
+ ['为什么只看解码轮次还不够', '早期轮次通常包含更多被掩码的位置。后期轮次则可以利用已经揭示的物品编码。如果某个潜在特征在解码后期更加活跃，它可能只是对逐渐可见的信息作出了响应。仅凭按轮次绘制的曲线，无法确定时机本身的影响。'],
+ ['观察干预究竟改变了什么', '一项研究可能验证特征标签、改变词元预测，或改变最终的物品排序。这些是不同的结果。语言模型中的编辑结果，不能直接作为推荐排序的证据。在推荐系统中，即使单个词元得分变化很小，候选物品目录和搜索过程仍可能影响最终排序。'],
+ ['目前可以得出什么结论', '这篇笔记比较了两篇论文，并整理了研究推荐模型时值得提出的问题，没有报告复现实验。证明干预能够改变结果，也不足以说明模型在正常运行时依赖被编辑的特征。']
  ],
  refs: [['DLM-Scope · ICML 2026', 'https://proceedings.mlr.press/v306/wang26cr.html'], ['LLaDA-Rec · EMNLP 2026', 'https://aclanthology.org/2026.emnlp-main.616/']]
 }];
