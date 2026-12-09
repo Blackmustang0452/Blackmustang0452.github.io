@@ -7,16 +7,9 @@ import 'katex/dist/katex.min.css';
 const { post } = Astro.props;
 const { Content, headings } = await render(post.entry);
 const authoredToc = usesAuthoredToc(headings);
-const section = post.category === 'safety' ? 'safety' : post.category;
-const back = {
-  interpretability: ['/notes/', '全部笔记'],
-  safety: ['/research/ai-safety/', 'AI 安全'],
-  essays: ['/essays/', '散文随笔'],
-}[post.category];
 ---
-<Layout title={post.title} description={post.subtitle} section={section}>
+<Layout title={post.title} description={post.subtitle} section={post.category} articleCategory={post.category}>
   <div class="wrap article-frame">
-    <a class="back" href={back[0]}>← {back[1]}</a>
     <article class="essay">
       <header class="essay-header">
         {post.draft && <p class="draft-notice">本地草稿 · 不会生成到发布网站</p>}

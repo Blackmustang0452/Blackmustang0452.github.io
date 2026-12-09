@@ -1,14 +1,18 @@
 ---
+import PageLocation from '../components/PageLocation.astro';
+import { getPageTrail } from '../data/navigation.js';
 import brandLogo from '../assets/ims-logo.svg?raw';
 import { siteName, siteDescription, blogName, personalDescription } from '../data/site.js';
 const { title, section = 'interpretability', active = section, description = section === 'interpretability' ? siteDescription : personalDescription } = Astro.props;
+const trail = getPageTrail(Astro.url.pathname, title, Astro.props.articleCategory);
+const parent = trail.at(-2);
 const titleSuffix = blogName;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
 <html lang="zh-CN" data-section={section}>
 <head>
-<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>{section === 'personal' && !active ? blogName : title ? title + ' · ' + titleSuffix : titleSuffix}</title>
 <meta name="description" content={description} /><link rel="canonical" href={canonical} />
 <link rel="alternate" type="application/rss+xml" title={siteName} href="/rss.xml" />
@@ -16,22 +20,29 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 <link rel="icon" href="/assets/ims-favicon-32.png" type="image/png" sizes="32x32" />
 <link rel="icon" href="/assets/ims-favicon.svg" type="image/svg+xml" sizes="any" />
 <link rel="apple-touch-icon" href="/assets/ims-apple-touch-icon.png" />
-<link rel="stylesheet" href="/assets/notes.css?v=article-covers" />
+<link rel="stylesheet" href="/assets/notes.css?v=responsive-wayfinding-3" />
 <script is:inline>try { const t=localStorage.getItem('notes-theme'); if(t==='dark'||t==='light') document.documentElement.dataset.theme=t; } catch {}</script>
 <script src="/assets/notes.js" defer is:inline></script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
 <div class="progress" aria-hidden="true"></div>
-<header class="site-head"><div class="wrap nav">
-  <a class="brand" href="/"><span class="brand-logo" aria-hidden="true" set:html={brandLogo} /><span>{blogName}</span></a>
-  <nav aria-label="主导航">
-    <a href="/research/interpretability/" aria-current={active === 'interpretability' ? 'location' : undefined}>可解释性</a>
-    <a href="/research/ai-safety/" aria-current={active === 'safety' ? 'location' : undefined}>AI 安全</a>
-    <a href="/essays/" aria-current={active === 'essays' ? 'location' : undefined}>随笔</a>
-    <a href="/about/" aria-current={active === 'about' ? 'page' : undefined}>关于</a>
-  </nav>
-  <button class="theme" type="button" aria-label="切换深色模式" aria-pressed="false"><span aria-hidden="true">◐</span></button>
+<header class="site-head"><div class="wrap head-grid">
+  <div class="site-menu">
+    <a class="brand" href="/"><span class="brand-logo" aria-hidden="true" set:html={brandLogo} /><span>{blogName}</span></a>
+    <nav class="primary-nav" aria-label="主导航">
+      <a class="home-link" href="/" aria-current={parent ? undefined : 'page'}>首页</a>
+      <a href="/research/interpretability/" aria-current={active === 'interpretability' ? 'location' : undefined}>可解释性</a>
+      <a href="/research/ai-safety/" aria-current={active === 'safety' ? 'location' : undefined}>AI 安全</a>
+      <a href="/essays/" aria-current={active === 'essays' ? 'location' : undefined}>随笔</a>
+      <a href="/about/" aria-current={active === 'about' ? 'page' : undefined}>关于</a>
+    </nav>
+    <button class="theme" type="button" aria-label="切换深色模式" aria-pressed="false"><span aria-hidden="true">◐</span></button>
+  </div>
+  <PageLocation trail={trail} />
+  {parent && <a class="parent-link" href={parent.href} aria-label={'返回上一页：' + parent.label}>
+    <span aria-hidden="true">←</span> 返回上一页
+  </a>}
 </div></header>
 <main id="main" tabindex="-1"><slot /></main>
 <footer class="site-foot wrap"><span>© 2026 Karry Wang</span><div><a href="https://github.com/Blackmustang0452">GitHub ↗</a><a href="/rss.xml">RSS</a></div></footer>
