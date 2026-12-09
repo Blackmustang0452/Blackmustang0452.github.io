@@ -2,9 +2,11 @@
 import { render } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import { formatDate } from '../data/articles.js';
+import { usesAuthoredToc } from '../data/article-toc.js';
 import 'katex/dist/katex.min.css';
 const { post } = Astro.props;
 const { Content, headings } = await render(post.entry);
+const authoredToc = usesAuthoredToc(headings);
 const section = post.category === 'safety' ? 'safety' : post.category;
 const back = {
   interpretability: ['/notes/', '全部笔记'],
@@ -23,7 +25,7 @@ const back = {
         <div class="byline"><span>Karry Wang</span><time datetime={post.date}>{formatDate(post.date)}</time>{post.time && <span>{post.time}</span>}</div>
       </header>
       <div class="essay-grid">
-        <nav class="toc" aria-label="本文目录"><span>本文目录</span><ol>
+        <nav class="toc" aria-label="本文目录"><span>本文目录</span><ol class:list={{ 'toc-authored': authoredToc }} role={authoredToc ? 'list' : undefined}>
           {headings.filter(heading => heading.depth === 2).map(heading => <li><a href={'#' + heading.slug}>{heading.text}</a></li>)}
           {post.refs.length > 0 && <li><a href="#sources">原始来源</a></li>}
         </ol></nav>
@@ -38,6 +40,7 @@ const back = {
 </Layout>
 
 <style>
+  :global(.toc .toc-authored) { list-style: none; padding-left: 0; }
   /* Wide equations scroll within the reading column, keeping both ends reachable. */
   :global(.reading) { min-width: 0; }
   :global(.article-body .katex-display) {

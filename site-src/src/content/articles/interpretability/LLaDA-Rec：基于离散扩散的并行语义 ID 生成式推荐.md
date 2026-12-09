@@ -6,7 +6,7 @@
 
 LLaDA-Rec 将传统生成式推荐中从左到右逐个预测 Semantic ID 的过程，改造成从全 MASK 序列出发，利用双向 Transformer 并行预测多个 Token，再根据预测置信度动态决定生成顺序，并反复修正尚未确定的 Token。
 
-1.2 它究竟解决什么问题？
+### 1.2 它究竟解决什么问题？
 
 先看一个具体例子。
 
@@ -192,11 +192,15 @@ LLaDA-Rec 的 MASK Predictor 是一个真正的双向 Transformer Encoder。它�
 
 不过，第三点需要特别注意：生成 Semantic ID 并不意味着整个推荐系统不再需要物品索引、编码映射或候选合法性约束。论文所说的统一，主要是相对于先生成连续表示、再通过相似度检索物品的两阶段方案而言。
 
-## 四、方法的核心 Intuition：为什么这个方法可能有效？
+<div id="四方法的核心-intuition为什么这个方法可能有效" class="legacy-anchor"></div>
+
+## 三、方法的核心 Intuition：为什么这个方法可能有效？
 
 我把论文的核心思想压缩成三个层次。
 
-### 4.1 第一层：从固定顺序变成自适应顺序
+<div id="41-第一层从固定顺序变成自适应顺序" class="legacy-anchor"></div>
+
+### 3.1 第一层：从固定顺序变成自适应顺序
 
 假设模型要预测四个 Token。
 
@@ -222,7 +226,9 @@ LLaDA-Rec 的 MASK Predictor 是一个真正的双向 Transformer Encoder。它�
 
 先解决容易确定的部分，再利用已经确定的信息解决困难的部分。
 
-### 4.2 第二层：利用双向注意力建立全局依赖
+<div id="42-第二层利用双向注意力建立全局依赖" class="legacy-anchor"></div>
+
+### 3.2 第二层：利用双向注意力建立全局依赖
 
 传统自回归生成：
 
@@ -236,7 +242,9 @@ LLaDA-Rec：
 
 它的价值是：每个 Token 的预测都可以利用目标物品其他位置以及用户历史提供的信息。
 
-### **4.3 第三层：把推荐中的两种关系放进同一个模型**
+<div id="43-第三层把推荐中的两种关系放进同一个模型" class="legacy-anchor"></div>
+
+### **3.3 第三层：把推荐中的两种关系放进同一个模型**
 
 推荐任务同时存在两种依赖：
 
@@ -246,11 +254,15 @@ LLaDA-Rec 使用两种不同的 Masking 训练目标，使同一个 Transformer 
 
 我认为这是论文最核心的设计逻辑。
 
-## 五、具体方法：从输入到推荐结果的完整 Pipeline
+<div id="五具体方法从输入到推荐结果的完整-pipeline" class="legacy-anchor"></div>
+
+## 四、具体方法：从输入到推荐结果的完整 Pipeline
 
 现在我们正式进入论文方法。
 
-### 5.1 模块一：Multi-Head VQ-VAE，生成并行 Semantic ID
+<div id="51-模块一multi-head-vq-vae生成并行-semantic-id" class="legacy-anchor"></div>
+
+### 4.1 模块一：Multi-Head VQ-VAE，生成并行 Semantic ID
 
 这是整个方法的第一步。
 
@@ -352,7 +364,9 @@ Multi-Head VQ-VAE 则将向量拆成不同子空间，各自独立进行量化�
 
 但独立量化不等于统计独立。四个子向量仍然来自同一个 Encoder，因此它们可能具有很强的相关性。
 
-### 5.2 模块二：Discrete Diffusion Training
+<div id="52-模块二discrete-diffusion-training" class="legacy-anchor"></div>
+
+### 4.2 模块二：Discrete Diffusion Training
 
 这是整篇论文的核心。
 
@@ -437,7 +451,9 @@ B. Next-Item Level Masking
 
 ![](attachment/3.webp)
 
-### 5.3 模块三：Discrete Diffusion Inference
+<div id="53-模块三discrete-diffusion-inference" class="legacy-anchor"></div>
+
+### 4.3 模块三：Discrete Diffusion Inference
 
 训练结束后，就可以进行推荐了。
 
@@ -524,7 +540,9 @@ Step 5：将 Semantic ID 映射回物品
 
 ![](attachment/5.webp)
 
-## **六、核心数学原理：从零理解 LLaDA-Rec 的离散扩散**
+<div id="六核心数学原理从零理解-llada-rec-的离散扩散" class="legacy-anchor"></div>
+
+## **五、核心数学原理：从零理解 LLaDA-Rec 的离散扩散**
 
 这一部分我会结合你之前学习的 DDPM 来讲。首先建立一个非常重要的认识：
 
@@ -532,7 +550,9 @@ Step 5：将 Semantic ID 映射回物品
 
 因此，不要把 DreamRec 的高斯加噪公式直接套用到这里。
 
-### 6.1 先理解什么是离散扩散
+<div id="61-先理解什么是离散扩散" class="legacy-anchor"></div>
+
+### 5.1 先理解什么是离散扩散
 
 假设一个目标物品的 Semantic ID 是：
 
@@ -598,7 +618,9 @@ Step 5：将 Semantic ID 映射回物品
 
 也就是从 0 到 1 的均匀分布中随机采样 Masking Ratio。
 
-### 6.2 为什么这可以称为扩散？
+<div id="62-为什么这可以称为扩散" class="legacy-anchor"></div>
+
+### 5.2 为什么这可以称为扩散？
 
 回忆 DDPM：
 
@@ -620,7 +642,9 @@ LLaDA-Rec 则通过逐渐增加 MASK 数量，使原始离散序列逐渐变得�
 
 所以，LLaDA-Rec 的反向过程不是预测一个高斯分布的均值，而是预测每个 MASK 位置属于不同 Token 类别的概率。
 
-### 6.3 如何训练模型恢复 MASK？
+<div id="63-如何训练模型恢复-mask" class="legacy-anchor"></div>
+
+### 5.3 如何训练模型恢复 MASK？
 
 现在假设：
 
@@ -654,7 +678,9 @@ Transformer 对第二、第四个位置输出概率分布。
 
 这就实现了让模型学习恢复被 MASK Token 的目标。
 
-### 6.4 为什么损失函数中还要除以 $r$？
+<div id="64-为什么损失函数中还要除以-rrr" class="legacy-anchor"></div>
+
+### 5.4 为什么损失函数中还要除以 $r$？
 
 这是论文公式中非常值得理解的细节。
 
@@ -705,7 +731,9 @@ Next-Item Masking 的损失：
 
 注意，这个等式说明的是遮挡指示变量的归一化期望。由于模型预测还依赖其他位置的随机遮挡模式，不能据此认为每个 Masking Ratio 下的条件预测损失完全相同。
 
-### 6.5 为什么作者设计两个损失函数？
+<div id="65-为什么作者设计两个损失函数" class="legacy-anchor"></div>
+
+### 5.5 为什么作者设计两个损失函数？
 
 现在我们已经理解 Next-Item Masking。
 
@@ -745,7 +773,7 @@ Next-Item Masking 的损失：
 
 严格地说，最小化一个上界并不保证在任意两个参数点之间都与真实负对数似然的排序完全一致。它提供的是一个有理论依据的优化目标。
 
-6.6 推理阶段的数学原理
+### 5.6 推理阶段的数学原理
 
 现在进入反向生成。
 
@@ -787,7 +815,9 @@ Next-Item Masking 的损失：
 
 这就是自适应生成顺序的数学表达。
 
-### 6.7 Beam Search 为什么需要引入？
+<div id="67-beam-search-为什么需要引入" class="legacy-anchor"></div>
+
+### 5.7 Beam Search 为什么需要引入？
 
 假设某个位置的预测分布为：
 
@@ -811,7 +841,9 @@ Next-Item Masking 的损失：
 
 最终对完整生成的 Semantic ID 序列进行排序，得到 Top-K 推荐。
 
-### 6.8 一个非常重要的算法细节：它究竟能不能修正已经生成的错误？
+<div id="68-一个非常重要的算法细节它究竟能不能修正已经生成的错误" class="legacy-anchor"></div>
+
+### 5.8 一个非常重要的算法细节：它究竟能不能修正已经生成的错误？
 
 我仔细核对了论文第 6 页的生成位置选择公式，以及正式发表版第 4–5 页的对应算法。
 
@@ -847,11 +879,15 @@ Next-Item Masking 的损失：
 
 以上数学推导对应上传论文第 4–6 页的公式（5）–（17）
 
-## **七、实验设计：作者究竟验证了什么？**
+<div id="七实验设计作者究竟验证了什么" class="legacy-anchor"></div>
+
+## **六、实验设计：作者究竟验证了什么？**
 
 我建议你阅读实验时，不要只看 Recall 和 NDCG 的数值。真正重要的是：每一个实验究竟在验证哪一个设计假设？
 
-### **7.1 实验总体设置**
+<div id="71-实验总体设置" class="legacy-anchor"></div>
+
+### **6.1 实验总体设置**
 
 【论文原文】
 
@@ -882,7 +918,9 @@ VQ-Rec、TIGER、TIGER-SAS、LETTER、LC-Rec、RPG，以及正式发表版本中
 
 正式发表版本比你上传的 v1 多了 DiffGRM 这一重要对比方法。
 
-### **7.2 实验一：LLaDA-Rec 是否真正提高了推荐准确率？**
+<div id="72-实验一llada-rec-是否真正提高了推荐准确率" class="legacy-anchor"></div>
+
+### **6.2 实验一：LLaDA-Rec 是否真正提高了推荐准确率？**
 
 提出的问题：
 
@@ -910,7 +948,9 @@ VQ-Rec、TIGER、TIGER-SAS、LETTER、LC-Rec、RPG，以及正式发表版本中
 
 但这里还不能得出一个更强的结论：离散扩散必然优于连续扩散。因为两种模型在 Tokenizer、模型结构和优化目标等方面均存在差异。
 
-### **7.3 实验二：Multi-Head VQ-VAE 是否比 RQ-VAE 更适合离散扩散？**
+<div id="73-实验二multi-head-vq-vae-是否比-rq-vae-更适合离散扩散" class="legacy-anchor"></div>
+
+### **6.3 实验二：Multi-Head VQ-VAE 是否比 RQ-VAE 更适合离散扩散？**
 
 提出的问题：
 
@@ -942,7 +982,9 @@ VQ-Rec、TIGER、TIGER-SAS、LETTER、LC-Rec、RPG，以及正式发表版本中
 
 因为去掉残差量化的层级依赖，与证明不同 Token 的语义贡献相等，是两个不同的命题。
 
-### **7.4 实验三：两种 Masking 机制是否都有必要？**
+<div id="74-实验三两种-masking-机制是否都有必要" class="legacy-anchor"></div>
+
+### **6.4 实验三：两种 Masking 机制是否都有必要？**
 
 提出的问题：
 
@@ -963,7 +1005,9 @@ History Masking 和 Next-Item Masking 是否分别发挥了作用？
 
 这项实验是比较有说服力的消融实验。
 
-### **7.5 实验四：双向注意力是否真的优于因果注意力？**
+<div id="75-实验四双向注意力是否真的优于因果注意力" class="legacy-anchor"></div>
+
+### **6.5 实验四：双向注意力是否真的优于因果注意力？**
 
 提出的问题：
 
@@ -988,7 +1032,9 @@ History Masking 和 Next-Item Masking 是否分别发挥了作用？
 
 这项实验很好地拆解了论文的一个重要假设。
 
-### **7.6 实验五：自适应生成顺序是否优于固定生成顺序？**
+<div id="76-实验五自适应生成顺序是否优于固定生成顺序" class="legacy-anchor"></div>
+
+### **6.6 实验五：自适应生成顺序是否优于固定生成顺序？**
 
 提出的问题：
 
@@ -1016,7 +1062,9 @@ Adaptive 在两个展示的数据集上都取得最佳表现。
 
 这是后续可以独立研究的问题。
 
-### 7.7 实验六：生成步数与推荐性能有什么关系？
+<div id="77-实验六生成步数与推荐性能有什么关系" class="legacy-anchor"></div>
+
+### 6.7 实验六：生成步数与推荐性能有什么关系？
 
 提出的问题：
 
@@ -1044,7 +1092,9 @@ Adaptive 在两个展示的数据集上都取得最佳表现。
 
 而且论文没有给出充分的端到端推理延迟、吞吐量和显存占用对比，因此还不能根据并行预测就断言其在实际部署中一定更快。
 
-### 7.8 实验七：History Masking 权重如何影响性能？
+<div id="78-实验七history-masking-权重如何影响性能" class="legacy-anchor"></div>
+
+### 6.8 实验七：History Masking 权重如何影响性能？
 
 提出的问题：
 
@@ -1067,7 +1117,9 @@ Adaptive 在两个展示的数据集上都取得最佳表现。
 * 理解历史上下文。
 * 利用历史生成目标物品。
 
-### 7.9 正式发表版本新增的实验：SID 碰撞率和有效率
+<div id="79-正式发表版本新增的实验sid-碰撞率和有效率" class="legacy-anchor"></div>
+
+### 6.9 正式发表版本新增的实验：SID 碰撞率和有效率
 
 这一点在你上传的 v1 中没有出现，但正式发表版增加了相关实验。
 
@@ -1080,7 +1132,9 @@ Adaptive 在两个展示的数据集上都取得最佳表现。
 
 结果说明，当前设置下生成的编码具有较好的区分能力和目录有效性，但并没有达到完全无碰撞、完全有效。
 
-## **八、论文 Takeaways：真正应该带走的五件事**
+<div id="八论文-takeaways真正应该带走的五件事" class="legacy-anchor"></div>
+
+## **七、论文 Takeaways：真正应该带走的五件事**
 
 我认为这篇论文有五个值得长期记住的结论。
 

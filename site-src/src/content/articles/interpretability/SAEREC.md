@@ -1,6 +1,8 @@
 # SAEREC
 
-## **论文提出并解决了什么问题？**
+<div id="论文提出并解决了什么问题" class="legacy-anchor"></div>
+
+## **一、论文提出并解决了什么问题？**
 
 ### 为什么推荐系统需要理解用户意图？
 
@@ -79,7 +81,9 @@ Large Language Models for Intent-Driven Session Recommendations。
 
 ​
 
-## 作者之前的研究为什么不够好？我们应该如何理解这篇论文的定位？
+<div id="作者之前的研究为什么不够好我们应该如何理解这篇论文的定位" class="legacy-anchor"></div>
+
+## 二、作者之前的研究为什么不够好？我们应该如何理解这篇论文的定位？
 
 这里需要区分两个概念：
 
@@ -120,7 +124,9 @@ arXiv
 
 对你当前的研究来说，这个区别非常重要：不能把 SAERec 的文本特征直接等同于 SASRec 内部的用户兴趣特征。
 
-## **SAERec 的核心 Intuition**&#x20;
+<div id="saerec-的核心-intuition-" class="legacy-anchor"></div>
+
+## **三、SAERec 的核心 Intuition**&#x20;
 
 我认为可以用一句话概括：
 
@@ -167,7 +173,9 @@ SAERec 保留了序列自注意力分支，同时引入个人意图和公共意�
 
 这就是 Adaptive Representation Fusion 的核心直觉。
 
-## **具体方法：结合真实例子理解完整 Pipeline**
+<div id="具体方法结合真实例子理解完整-pipeline" class="legacy-anchor"></div>
+
+## **四、具体方法：结合真实例子理解完整 Pipeline**
 
 沿用论文 Figure 6 中的用户案例。
 
@@ -205,7 +213,9 @@ CLEAR Hair Oil 同时符合两类意图。
 
 接下来拆解作者是如何实现这个过程的。
 
-### 5.1 第一步：构建文本语义 Embedding
+<div id="51-第一步构建文本语义-embedding" class="legacy-anchor"></div>
+
+### 4.1 第一步：构建文本语义 Embedding
 
 输入数据包括用户评论和商品描述。
 
@@ -229,7 +239,9 @@ CLEAR Hair Oil 同时符合两类意图。
 
 这个向量包含评论的语义信息，但各个维度可能混合多个语义因素。
 
-### **5.2 第二步：利用 Top-K SAE 分解语义特征**
+<div id="52-第二步利用-top-k-sae-分解语义特征" class="legacy-anchor"></div>
+
+### **4.2 第二步：利用 Top-K SAE 分解语义特征**
 
 这是论文的核心技术。
 
@@ -253,7 +265,9 @@ SAE 由 Encoder 和 Decoder 两部分组成。
 
 作者希望通过过完备字典和 Top-K 稀疏约束，让不同特征有机会学习不同的语义因素。
 
-### 5.3 第三步：如何知道每个 SAE 特征代表什么？
+<div id="53-第三步如何知道每个-sae-特征代表什么" class="legacy-anchor"></div>
+
+### 4.3 第三步：如何知道每个 SAE 特征代表什么？
 
 这是论文非常值得关注的一个细节。
 
@@ -314,7 +328,9 @@ LLM 使用四种标签：
 
 这一步非常重要，因为并不是所有 SAE 特征都能够成为推荐意图。
 
-### 5.4 第四步：如何为每个用户检索个人意图？
+<div id="54-第四步如何为每个用户检索个人意图" class="legacy-anchor"></div>
+
+### 4.4 第四步：如何为每个用户检索个人意图？
 
 现在我们已经有了全局意图集合：
 
@@ -364,7 +380,9 @@ SAE 意图向量来自 P5 的文本空间，而 $h_T$ 来自 SASRec 的序列空
 
 这里有个值得注意的细节：个人意图的检索依据是用户当前的序列表示，而不是直接使用该用户自己的评论进行检索。
 
-### 5.5 第五步：如何检索公共意图？
+<div id="55-第五步如何检索公共意图" class="legacy-anchor"></div>
+
+### 4.5 第五步：如何检索公共意图？
 
 个人意图能够反映用户当前兴趣，但也容易受到单个用户历史行为的随机性影响。
 
@@ -394,7 +412,9 @@ SAE 意图向量来自 P5 的文本空间，而 $h_T$ 来自 SASRec 的序列空
 
 你可以把它理解为：从全局意图字典中，选出近期和历史上都比较稳定、活跃的意图。
 
-### 5.6 第六步：三个注意力分支如何融合？
+<div id="56-第六步三个注意力分支如何融合" class="legacy-anchor"></div>
+
+### 4.6 第六步：三个注意力分支如何融合？
 
 现在，每个用户已经有：
 
@@ -434,7 +454,9 @@ SAE 意图向量来自 P5 的文本空间，而 $h_T$ 来自 SASRec 的序列空
 
 三个分支分别表示个性化意图、公共意图和时序依赖。
 
-### 5.7 第七步：Adaptive Representation Fusion
+<div id="57-第七步adaptive-representation-fusion" class="legacy-anchor"></div>
+
+### 4.7 第七步：Adaptive Representation Fusion
 
 作者将三个分支的结果拼接：
 
@@ -472,7 +494,9 @@ SAE 意图向量来自 P5 的文本空间，而 $h_T$ 来自 SASRec 的序列空
 
 ​
 
-## 6、实验是如何验证作者的 Claim 的？
+<div id="6实验是如何验证作者的-claim-的" class="legacy-anchor"></div>
+
+## 五、实验是如何验证作者的 Claim 的？
 
 这一部分我不简单罗列指标，而是按照：
 
@@ -635,7 +659,9 @@ SAE 特征是否能够形成可理解的意图？额外引入 SAE 是否会造�
 
 需要区分的是，低于 3GB 是论文报告的 SAE 训练显存，不代表整个 P5、Mistral 和推荐训练流程都只需要 3GB。论文整体实验使用 NVIDIA RTX A6000。SAERec\_Constructing Fine-grained Interpretable Intents Priors.pdf
 
-## 7、论文的核心 Takeaways
+<div id="7论文的核心-takeaways" class="legacy-anchor"></div>
+
+## 六、论文的核心 Takeaways
 
 我认为这篇论文有五个值得带走的认识。
 
