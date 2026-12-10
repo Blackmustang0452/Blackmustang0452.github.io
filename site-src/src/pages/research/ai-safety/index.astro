@@ -7,7 +7,6 @@ const posts = await getArticles('safety');
 <Layout title="AI 安全" section="safety">
   <div class="wrap safety-page">
     <header class="page-heading"><h1>AI 安全</h1></header>
-    <div class="safety-introduction"><a href="/research/interpretability/">也看看机制可解释性</a></div>
     <section class="safety-library" aria-labelledby="safety-notes">
       <div class="section-head"><h2 id="safety-notes">研究与阅读</h2></div>
       {posts.map(post => <article class="safety-feature"><a class="article-cover-link" href={post.url} aria-label={post.title}><ArticleCover post={post} /></a><div><div class="safety-meta"><span>{post.type.split(' / ')[0]}{post.draft ? ' · 本地草稿' : ''}</span><time datetime={post.date}>{formatDate(post.date)}</time></div><h2><a href={post.url}>{post.title}</a></h2><p>{post.subtitle}</p><span class="article-time">{post.time}</span></div></article>)}
